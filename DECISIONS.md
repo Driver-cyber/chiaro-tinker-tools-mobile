@@ -669,6 +669,15 @@
   board shows the extra items as extra slots and still shows the old note.
   Desktop first, by Chad's choice. A port waits until the design settles.
 
+* **[2026-12-10] v0.13.2 — Primes leaves the pocket FAB (Chad).** Primes is
+  a standalone native iPhone app now (`ios/Primes/`), so its ✦ button is gone
+  here and on desktop (CTT v0.14.7). The arc re-lays itself for Scratch and
+  Bell. The drill's code, `db.primes` (schema lockstep with desktop) and the
+  `#primes` deep link stay. The service worker cache is bumped to
+  `ctt-mobile-v0.13.2`. *Verified:* at phone size the fan holds Scratch and
+  Bell with labels on screen, `#primes` still opens the drill, and there were
+  no errors.
+
 ## 💡 The Parking Lot (Future Ideas — deliberately open)
 * **M1 candidates (waiting on dogfood evidence):** thumb-reach for the main
   tabs · tap-target sizing on the day grid · Blueprint board on a narrow
