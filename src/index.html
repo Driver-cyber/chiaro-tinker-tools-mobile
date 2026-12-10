@@ -628,7 +628,7 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 <body>
 
 <div class="appbar">
-  <div class="brand"><span class="brand-lamp" aria-hidden="true"></span><span>Chiaro Tinker Tools<small>a personal tool belt &amp; studio · CTT Mobile v0.13.1</small></span></div>
+  <div class="brand"><span class="brand-lamp" aria-hidden="true"></span><span>Chiaro Tinker Tools<small>a personal tool belt &amp; studio · CTT Mobile v0.13.2</small></span></div>
   <div class="maintabs">
     <div class="maintab active" data-m="opening" onclick="switchMain('opening')">Opening</div>
     <div class="maintab" data-m="journal" onclick="switchMain('journal')">Project Journal</div>
@@ -955,7 +955,6 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 <div class="fab-scrim" id="fabScrim" onclick="fabToggle(false)"></div>
 <div class="fab" id="fab">
   <button type="button" class="fab-item" tabindex="-1" onclick="fabPick('scratch')" aria-label="Scratch sheet"><span class="fab-ico">▦</span><span class="fab-lbl">Scratch</span></button>
-  <button type="button" class="fab-item" tabindex="-1" onclick="fabPick('primes')" aria-label="Primes"><span class="fab-ico">÷</span><span class="fab-lbl">Primes</span></button>
   <button type="button" class="fab-item" tabindex="-1" onclick="fabPick('bell')" aria-label="Tinker's bell"><span class="fab-ico">🔔</span><span class="fab-lbl">Bell</span></button>
   <button type="button" class="fab-main" id="fabMain" onclick="fabToggle()" aria-label="Pocket tools" aria-expanded="false"><span>✦</span></button>
 </div>
@@ -1413,8 +1412,9 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 
 <script>
 /* =====================================================================
-   Chiaro Tinker Tools — Mobile · CTT Mobile v0.13.1 — the mobile surface of
-   CTT. v0.13.1: carries db.weeks (desktop v0.14.0's week focus) — schema lockstep;
+   Chiaro Tinker Tools — Mobile · CTT Mobile v0.13.2 — the mobile surface of
+   CTT. v0.13.2: Primes leaves the pocket FAB (it's a native iPhone app now);
+   its code, db.primes (lockstep) and the #primes link stay. v0.13.1: carries db.weeks (desktop v0.14.0's week focus) — schema lockstep;
    this surface doesn't render it yet.
    v0.13.0: the pocket FAB gains a third tool, the Bell: full-screen tinker's
    bell from any room, ✕/Esc returning to that room (desktop v0.13.0 adopts the FAB).
@@ -3045,8 +3045,9 @@ function copyWeekPlan(){ const plain=[],html=[];
   if(!plain.length){ plain.push('(empty week)'); html.push('(empty week)'); }
   showCopy('Week Plan', plain.join('\n'), html.join('\n')); }
 /* ---- Pocket FAB ----
-   The pocket tools live behind one bottom-right button: tap it and Scratch,
-   Primes and the Bell fan out in an arc; a tool, the button (now ✕), the
+   The pocket tools live behind one bottom-right button: tap it and Scratch
+   and the Bell fan out in an arc (Primes left the fan in v0.13.2 — it's a
+   native iPhone app now; the #primes link still opens the drill here); a tool, the button (now ✕), the
    scrim, or Escape folds it. A new pocket tool is one more .fab-item plus a
    case in fabPick — the arc and the labels place themselves for any count.
    Each label sits just outside its button, pointing away from the arc, so
