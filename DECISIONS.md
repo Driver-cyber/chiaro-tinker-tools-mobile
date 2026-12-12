@@ -678,6 +678,65 @@
   Bell with labels on screen, `#primes` still opens the drill, and there were
   no errors.
 
+* **[2026-12-12] v0.14.0 — the phone, resurfaced around the Blueprint
+  (Chad).** It pairs with desktop CTT v0.15.0; the reasons are in desktop
+  DECISIONS. Chad lives in the Blueprint; on the phone he glances, checks
+  things off, and opens and closes the day.
+    * *Rooms:* the tabs are **Opening · Blueprint · Closing**, with Opening
+      as the default. Journal and Time Card moved into the ✦ fan next to
+      Scratch and Bell (the arc lays out four).
+    * *Blueprint, three levels, every change a tap (no dragging):*
+      - **Week:** one card per day showing only the three, with a **N more
+        ›** chip. Tapping the day opens it. An empty day is one line
+        ("+ First thing"), and filled items show their scheduled time.
+      - **Day:** **List** shows the three numbered, then More with All /
+        Work / Personal and ⏱ by time, plus "+ add". **Calendar** shows
+        the day's blocks on an hour grid (lanes for overlaps, a now line
+        today), with a "Not on the calendar yet" strip of chips above it.
+      - **Item sheet** (tap any item or block):
+        - the full editable text, with its block's title following;
+        - the check;
+        - ① ② ③ (swap, or tap the lit one to send it back to more);
+        - Work / Personal;
+        - the week's day chips plus "Next wk", using desktop's move and
+          carry rules (a checked item leaves an unchecked copy);
+        - **Calendar:** a start time (15-minute steps) and a duration
+          (15 min – 8 h) to add, adjust or remove its block, and 🔔 Timer
+          to ring the bell for the block's time left;
+        - Delete, which asks for a second tap.
+
+        A sketched block with no item behind it gets its own small sheet:
+        title, time and delete.
+    * *Opening:* intentions out, **Catch it** in, as on desktop.
+    * *Closing:* identical to desktop v0.15.0 (Emerson; done today; still
+      open, checked off or sent to the next workday; the next workday's
+      three).
+    * *Ported from desktop:* `moveItem`, `setPriority`, `unPriority`,
+      `itemTag`, `fmtMin`, `dmBlocks`, `nextWorkday` and the closing code.
+    * *Scar (caught in testing): `shiftDay` means two things.*
+      - On mobile, `shiftDay(n)` is the **Time Card's day stepper**.
+        Desktop's `shiftDay(ds,n)` is date math.
+      - The first port called the Time Card one, which returned undefined
+        and silently moved the Time Card's date.
+      - One test even "passed" by calling the same wrong function on both
+        sides.
+      - Now all Blueprint date math uses `dayPlus(ds,n)`, and the suite
+        asserts the Time Card date is untouched and that no stray
+        "undefined" day appears.
+    * *Schema:* no new defaults. `db.blocks` was already in lockstep, and
+      item `tag` and `id` are optional fields that both surfaces preserve.
+      `day.note` is no longer shown here; desktop migrates notes into
+      items.
+    * *Verified:* 44/44 at phone size with real touch events. Covered:
+      - the nav and the fan;
+      - Catch it;
+      - week, day list, filters, ⏱ and the calendar;
+      - every sheet action (priority, tag, move, carry, schedule, resize,
+        text edit, new item, delete);
+      - the block sheet and the Closing.
+
+    The service worker cache is `ctt-mobile-v0.14.0`.
+
 ## 💡 The Parking Lot (Future Ideas — deliberately open)
 * **M1 candidates (waiting on dogfood evidence):** thumb-reach for the main
   tabs · tap-target sizing on the day grid · Blueprint board on a narrow
