@@ -737,6 +737,16 @@
 
     The service worker cache is `ctt-mobile-v0.14.0`.
 
+* **[2026-12-12] v0.14.1 — one Done (Chad).** The item sheet had two
+  "Done" buttons, top and bottom, which did the same thing and read as two
+  different actions.
+    * The bottom **Done** is now the only one.
+    * The top corner is a quiet **✕** close. Everything saves as you go, so
+      the two are equivalent, and only one looks like the action.
+    * The block sheet got the same bottom Done.
+    * *Verified:* 47/47, including one Done, a ✕ in the corner, and the ✕
+      closing the sheet.
+
 ## 💡 The Parking Lot (Future Ideas — deliberately open)
 * **M1 candidates (waiting on dogfood evidence):** thumb-reach for the main
   tabs · tap-target sizing on the day grid · Blueprint board on a narrow
