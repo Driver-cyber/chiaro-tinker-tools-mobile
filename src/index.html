@@ -687,6 +687,8 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 .mb-sheet{width:min(560px,100%);max-height:92vh;overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:mbUp .2s ease-out}
 @keyframes mbUp{from{transform:translateY(30px);opacity:0}}
 .mb-sh-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mb-sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:none;background:transparent;color:var(--muted);font-size:20px;line-height:1;padding:0}
+.mb-sh-x:active{background:rgba(255,255,255,.06)}
 .mb-sh-head .d{flex:1;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .mb-sh-main{display:flex;gap:10px;align-items:flex-start}
 .mb-sh-main textarea{flex:1;font-size:16px;line-height:1.4;min-height:64px;resize:none;padding:9px 11px}
@@ -706,7 +708,7 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 <body>
 
 <div class="appbar">
-  <div class="brand"><span class="brand-lamp" aria-hidden="true"></span><span>Chiaro Tinker Tools<small>a personal tool belt &amp; studio · CTT Mobile v0.14.0</small></span></div>
+  <div class="brand"><span class="brand-lamp" aria-hidden="true"></span><span>Chiaro Tinker Tools<small>a personal tool belt &amp; studio · CTT Mobile v0.14.1</small></span></div>
   <div class="maintabs">
     <!-- v0.14.0: three rooms on the phone — the day's arc. Journal and Time Card live in the ✦ fan. -->
     <div class="maintab active" data-m="opening" onclick="switchMain('opening')">Opening</div>
@@ -1505,7 +1507,8 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 <script>
 /* =====================================================================
    Chiaro Tinker Tools — Mobile · CTT Mobile v0.14.0 — the mobile surface of
-   CTT. v0.14.0: the phone resurfaced around the Blueprint. Three rooms (Opening ·
+   CTT. v0.14.1: the item sheet has one Done (bottom); its corner is a quiet ✕.
+   v0.14.0: the phone resurfaced around the Blueprint. Three rooms (Opening ·
    Blueprint · Closing); Journal and Time Card move into the ✦ fan. Blueprint: week
    (the three + a more chip) → day (List | Calendar) → an item sheet (full text, check,
    ① ② ③, W/P, day, a start time + 15-min duration). Opening: Catch it. Closing as on
@@ -3249,7 +3252,7 @@ function mbSheetRow(label){ const r=document.createElement('div'); r.className='
 function renderMbSheet(){ const sh=document.getElementById('mbSheet'), st=mbSheet; sh.innerHTML=''; if(!st) return;
   const ds=st.ds, head=document.createElement('div'); head.className='mb-sh-head';
   const d=document.createElement('span'); d.className='d'; d.textContent=new Date(ds+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
-  const x=document.createElement('button'); x.type='button'; x.className='ghost small'; x.textContent='Done'; x.onclick=mbCloseSheet;
+  const x=document.createElement('button'); x.type='button'; x.className='mb-sh-x'; x.textContent='✕'; x.setAttribute('aria-label','Close'); x.title='Close (everything is already saved)'; x.onclick=mbCloseSheet;   // one Done, at the bottom; this is just the corner close
   head.append(d,x); sh.appendChild(head);
   // a new item: write it, then everything else opens up
   if(st.newAt!=null){ const main=document.createElement('div'); main.className='mb-sh-main';
@@ -3268,7 +3271,8 @@ function renderMbSheet(){ const sh=document.getElementById('mbSheet'), st=mbShee
     ti.addEventListener('change',upd); du.addEventListener('change',upd); r.append(ti,du); sh.appendChild(r);
     const f=document.createElement('div'); f.className='mb-sh-foot'; const del=document.createElement('button'); del.type='button'; del.className='danger'; del.textContent='Delete block';
     del.onclick=()=>{ const a=dmBlocks(ds,false), k=a.findIndex(q=>q.id===b.id); if(k>=0) a.splice(k,1); if(!a.length) delete db.blocks[ds]; save(); mbCloseSheet(); };
-    f.append(del,document.createElement('span')); sh.appendChild(f); return; }
+    const dn=document.createElement('button'); dn.type='button'; dn.textContent='Done'; dn.onclick=mbCloseSheet;
+    f.append(del,dn); sh.appendChild(f); return; }
   // an item
   const i=mbFind(ds,st.id); if(i<0){ mbCloseSheet(); return; }
   const dd=getDay(ds), w=dd.win[i];
