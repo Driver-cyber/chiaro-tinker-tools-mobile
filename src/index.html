@@ -304,6 +304,25 @@ body.cream .close-card{box-shadow:0 6px 24px rgba(0,0,0,.08)}
 .close-day button{padding:2px 9px;font-size:14px;border-radius:7px}
 .close-three{display:flex;align-items:center;gap:10px;padding:4px 2px}
 .close-three input{flex:1;font-size:16px;padding:9px 10px}
+.close-tog{background:none;border:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;display:inline-flex;align-items:baseline;gap:4px}
+.close-tog .n{color:var(--text);font-weight:700}
+.close-tog .chev{color:var(--accent)}
+.close-sum{display:block;width:100%;text-align:left;background:none;border:none;padding:2px 2px 4px;font-size:13.5px;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.close-sum.met{color:var(--muted);text-decoration:none}
+.close-sum:hover{color:var(--text)}
+/* v0.14.2: on a phone the Closing should fit one screen — tighter spacing around the quote and card */
+@media (max-width:600px){
+  .close-room{padding-top:14px;padding-left:14px;padding-right:14px}
+  .close-title{font-size:19px;max-width:26ch}
+  .close-sub{margin:4px auto 12px;font-size:12px}
+  .close-card{padding:12px 14px}
+  .close-sec{margin-bottom:10px}
+  .close-sec h4{margin-bottom:4px}
+  .close-three{padding:2px}
+  .close-three input{padding:7px 10px}
+  .close-enough{margin-top:10px;padding:6px 0;gap:7px}
+  .close-enough .ck{width:48px;height:48px;border-radius:13px}
+}
 .close-line{font-size:13.5px;line-height:1.6}
 .grove{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
 .grove-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:999px;padding:4px 11px 4px 7px;font-size:12px;background:var(--bg)}
@@ -708,7 +727,7 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 <body>
 
 <div class="appbar">
-  <div class="brand"><span class="brand-lamp" aria-hidden="true"></span><span>Chiaro Tinker Tools<small>a personal tool belt &amp; studio · CTT Mobile v0.14.1</small></span></div>
+  <div class="brand"><span class="brand-lamp" aria-hidden="true"></span><span>Chiaro Tinker Tools<small>a personal tool belt &amp; studio · CTT Mobile v0.14.2</small></span></div>
   <div class="maintabs">
     <!-- v0.14.0: three rooms on the phone — the day's arc. Journal and Time Card live in the ✦ fan. -->
     <div class="maintab active" data-m="opening" onclick="switchMain('opening')">Opening</div>
@@ -1507,7 +1526,8 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 <script>
 /* =====================================================================
    Chiaro Tinker Tools — Mobile · CTT Mobile v0.14.0 — the mobile surface of
-   CTT. v0.14.1: the item sheet has one Done (bottom); its corner is a quiet ✕.
+   CTT. v0.14.2: the Closing folds (as desktop v0.15.1) and tightens to fit one screen.
+   v0.14.1: the item sheet has one Done (bottom); its corner is a quiet ✕.
    v0.14.0: the phone resurfaced around the Blueprint. Three rooms (Opening ·
    Blueprint · Closing); Journal and Time Card move into the ✦ fan. Blueprint: week
    (the three + a more chip) → day (List | Calendar) → an item sheet (full text, check,
@@ -3678,7 +3698,15 @@ function closeSec(title, extra){ const d=document.createElement('div'); d.classN
   d.appendChild(h); return d; }
 function scratchLineCount(p){ return p.sections.reduce((a,s)=>a+(s.scratch||'').split('\n').filter(l=>l.trim()).length,0); }
 /* v0.14.0 — the Closing, as on desktop v0.15.0: done today / still open (check off or send on) / the next workday's three, under Emerson. */
-let closeTarget=null;   // the day "tomorrow" means here: the next workday unless stepped
+let closeTarget=null;
+let closeDoneShown=false, closeOpenShown=false;   // both lists start folded: the Closing should fit on one screen when you're running late   // the day "tomorrow" means here: the next workday unless stepped
+// A fold on a Closing section: its title becomes the toggle (with the count),
+// and a folded section shows one quiet line instead of its list.
+function closeFold(sec,n,shown,toggle){ const h=sec.querySelector('h4'), t=h.firstChild;
+  const b=document.createElement('button'); b.type='button'; b.className='close-tog'; b.setAttribute('aria-expanded',shown?'true':'false');
+  b.innerHTML=escapeHtml(t.textContent)+' <span class="n">· '+n+'</span> <span class="chev">'+(shown?'▾':'▸')+'</span>';
+  b.title=shown?'Fold it away':'Show the list'; b.onclick=toggle; h.replaceChild(b,t); }
+function closeSummary(text,met,onOpen){ const d=document.createElement('button'); d.type='button'; d.className='close-sum'+(met?' met':''); d.textContent=text; d.title='Show the list'; d.onclick=onOpen; return d; }
 function closeCarryAll(){ const today=todayStr(), d=db.timecard.days[today]; if(!d||!d.win) return;
   const open=[]; d.win.forEach((w,i)=>{ if(w&&(w.text||'').trim()&&!w.done) open.push(i); });
   if(!open.length) return; const to=closeTarget, f0=flash; flash=()=>{};   // one note for the lot, not one per item
@@ -3705,20 +3733,24 @@ function renderClosing(){
   const done=items.filter(x=>x.w.done), open=items.filter(x=>!x.w.done);
 
   // Completed
-  const s1=closeSec('Done today', done.length?String(done.length):'');
+  const s1=closeSec('Done today', '');
+  if(done.length) closeFold(s1,done.length,closeDoneShown,()=>{ closeDoneShown=!closeDoneShown; renderClosing(); });
   if(!done.length){ const m=document.createElement('div'); m.className='close-note'; m.textContent='Nothing checked off on the Blueprint today. Some days are like that; showing up counts.'; s1.appendChild(m); }
-  done.forEach(({w})=>{ const r=document.createElement('div'); r.className='close-row met';
+  else if(!closeDoneShown){ s1.appendChild(closeSummary('✓ '+done.map(x=>x.w.text).join(' · '),true,()=>{ closeDoneShown=true; renderClosing(); })); }
+  else done.forEach(({w})=>{ const r=document.createElement('div'); r.className='close-row met';
     const mk=document.createElement('span'); mk.className='close-mark'; mk.textContent='✓';
     const tx=document.createElement('span'); tx.className='txt'; tx.textContent=w.text; r.append(mk,tx); s1.appendChild(r); });
   el.appendChild(s1);
 
   // Entrusted
   const s2=closeSec('Still open', '');
-  if(open.length){ const h=s2.querySelector('h4'); const b=document.createElement('button'); b.type='button'; b.className='ghost small close-act';
-    b.textContent='Send all '+open.length+' to '+shortDay(to)+' →'; b.onclick=closeCarryAll; h.appendChild(b); }
+  if(open.length){ closeFold(s2,open.length,closeOpenShown,()=>{ closeOpenShown=!closeOpenShown; renderClosing(); });
+    const h=s2.querySelector('h4'); const b=document.createElement('button'); b.type='button'; b.className='ghost small close-act';
+    b.textContent='Send all '+open.length+' to '+shortDay(to)+' →'; b.title='Roll every open item to '+toName+'. They’ll be waiting on the Blueprint.'; b.onclick=closeCarryAll; h.appendChild(b); }
   if(!open.length){ const m=document.createElement('div'); m.className='close-note'; m.textContent=items.length?'Nothing left open. Clean bench.':'Nothing on today’s Blueprint.'; s2.appendChild(m); }
+  else if(!closeOpenShown){ s2.appendChild(closeSummary(open.map(x=>x.w.text).join(' · '),false,()=>{ closeOpenShown=true; renderClosing(); })); }
   else { const m=document.createElement('div'); m.className='close-note'; m.textContent='Check it off, or send it on to '+toName+'. Either way it stops riding home with you.'; s2.appendChild(m); }
-  open.forEach(({w,i})=>{ const r=document.createElement('div'); r.className='close-row';
+  (closeOpenShown?open:[]).forEach(({w,i})=>{ const r=document.createElement('div'); r.className='close-row';
     const tx=document.createElement('span'); tx.className='txt'; tx.textContent=w.text;
     const ck=makeCheck(false, tx, dn=>{ planSlot(getDay(today),i).done=dn; save(); setTimeout(renderClosing,700); });
     r.append(ck.wrap,tx);

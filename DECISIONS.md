@@ -747,6 +747,21 @@
     * *Verified:* 47/47, including one Done, a ✕ in the corner, and the ✕
       closing the sheet.
 
+* **[2026-12-12] v0.14.2 — the Closing folds and fits one screen
+  (Chad).** This matches desktop v0.15.1.
+    * **Still open** starts folded: "Still open · 13 ▸", with **Send all
+      13 to Mon →** beside it and a one-line preview.
+    * **Done today** folds to a ✓ line.
+    * Tap a title to unfold.
+    * The phone-width spacing around the quote and card tightened, so the
+      next workday's three and "It was enough." are on screen without
+      scrolling. Measured at 390×844 with Chad's 3 done and 13 open: the
+      third input ends at 523px, and the box ends at 672px.
+    * The closing block was re-ported from desktop, with `shiftDay(ds,n)`
+      becoming `dayPlus` per the v0.14.0 scar.
+    * *Verified:* the new fit suite passed 7/7, and the full mobile suite
+      still passed.
+
 ## 💡 The Parking Lot (Future Ideas — deliberately open)
 * **M1 candidates (waiting on dogfood evidence):** thumb-reach for the main
   tabs · tap-target sizing on the day grid · Blueprint board on a narrow
