@@ -282,7 +282,7 @@ body.cream #openArt{filter:none}
 /* Closing — the log-off room */
 #main-closing{position:relative;overflow:hidden;min-height:calc(100vh - 58px)}
 .close-room{max-width:680px;margin:0 auto;padding:34px 20px 22vh;position:relative;z-index:2}
-.close-title{font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif;font-size:clamp(24px,3.4vw,32px);text-align:center;letter-spacing:-.01em}
+.close-title{font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif;font-size:clamp(22px,6vw,29px);text-align:center;letter-spacing:-.01em;max-width:24ch;margin:0 auto;line-height:1.3}
 .close-sub{font-family:Georgia,'Iowan Old Style',serif;font-style:italic;text-align:center;color:var(--muted);margin:8px auto 24px;max-width:44ch;line-height:1.6;font-size:14.5px}
 .close-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px 22px;box-shadow:0 6px 30px rgba(0,0,0,.25)}
 body.cream .close-card{box-shadow:0 6px 24px rgba(0,0,0,.08)}
@@ -295,6 +295,15 @@ body.cream .close-card{box-shadow:0 6px 24px rgba(0,0,0,.08)}
 .close-row .txt{flex:1;min-width:0;overflow-wrap:anywhere}
 .close-row.met .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(242,162,74,.5)}
 .entrust{flex:0 0 auto;font-size:11px;font-style:italic;color:var(--muted)}
+.close-row .ck-wrap{align-self:center}
+.close-row .close-time{flex:none;font-size:11.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+.close-carry{flex:none;font-size:13px;padding:6px 12px;border-radius:999px}
+.close-sec h4 .close-act{font-size:12px;text-transform:none;letter-spacing:0;padding:5px 12px;border-radius:999px;font-weight:600}
+.close-note{font-size:13px;color:var(--muted);font-style:italic;padding:2px 2px 8px;font-family:Georgia,'Iowan Old Style',serif}
+.close-day{display:inline-flex;align-items:center;gap:4px;text-transform:none;letter-spacing:0;color:var(--text);font-weight:600}
+.close-day button{padding:2px 9px;font-size:14px;border-radius:7px}
+.close-three{display:flex;align-items:center;gap:10px;padding:4px 2px}
+.close-three input{flex:1;font-size:16px;padding:9px 10px}
 .close-line{font-size:13.5px;line-height:1.6}
 .grove{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
 .grove-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:999px;padding:4px 11px 4px 7px;font-size:12px;background:var(--bg)}
@@ -623,16 +632,84 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}   /* room so t
 .fab-scrim.open{display:block}
 body.fab-hide .fab{display:none}   /* typing: never sit on a text field above the iOS keyboard */
 @media (prefers-reduced-motion:reduce){ .fab-item{transition:none} }
+/* ===== v0.14.0 — the phone Blueprint: week → day (List | Calendar) → item sheet ===== */
+.catch-in{width:100%;font-size:16px;padding:11px 12px}
+.mb-wrap{padding:14px 12px}
+.mb-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.mb-title{flex:1;min-width:0;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-prog{font-size:12.5px;margin:0 2px 10px}
+.mb-week{display:flex;flex-direction:column;gap:10px}
+.mb-dcard{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:4px 12px 8px}
+.mb-dcard.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.mb-dhead{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;padding:9px 0 6px;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;cursor:pointer;text-align:left}
+.mb-dcard.today .mb-dhead{color:var(--accent)}
+.mb-dhead .sp{flex:1}
+.mb-chip{font-size:12px;text-transform:none;letter-spacing:0;border:1px solid var(--border);border-radius:999px;padding:3px 10px;color:var(--text);font-weight:600;background:none}
+.mb-chip.has{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));color:var(--accent)}
+.mb-row{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--border)}
+.mb-row:first-of-type{border-top:none}
+.mb-row .wbm-n{flex:none}
+.mb-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;background:none;border:none;color:var(--text);text-align:left;padding:10px 0;cursor:pointer}
+.mb-row.done .mb-txt{color:var(--muted);text-decoration:line-through}
+.mb-row.empty .mb-txt{color:var(--muted);opacity:.7}
+.mb-time{flex:none;font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.mb-tagdot{flex:none;font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--border);border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center}
+.wbm-n{width:20px;height:20px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.mb-seg{display:flex;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:3px;margin:0 0 12px}
+.mb-seg button{flex:1;border:none;background:none;color:var(--muted);font-weight:700;padding:9px;border-radius:9px;font-size:14px}
+.mb-seg button.on{background:var(--accent);color:var(--btn-ink)}
+.mb-sec{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:4px 12px 6px;margin-bottom:12px}
+.mb-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 0 6px}
+.mb-sub .sp{flex:1}
+.mb-pill{font-size:12px;text-transform:none;letter-spacing:0;border:1px solid var(--border);border-radius:999px;padding:4px 10px;background:none;color:var(--muted);font-weight:600}
+.mb-pill.on{background:rgba(242,162,74,.16);border-color:transparent;color:var(--accent)}
+.mb-add{width:100%;margin:6px 0 4px;font-size:16px;padding:10px 12px}
+.mb-empty{color:var(--muted);font-size:13.5px;padding:8px 2px;font-style:italic}
+/* calendar */
+.mb-unsched{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.mb-unsched button{font-size:12.5px;border:1px dashed var(--border);background:none;color:var(--text);border-radius:999px;padding:5px 11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-cal{position:relative;margin-left:46px;border-left:1px solid var(--border)}
+.mb-hr{position:absolute;left:0;right:0;border-top:1px solid var(--border)}
+.mb-hr span{position:absolute;left:-46px;top:-8px;width:40px;text-align:right;font-size:11px;color:var(--muted)}
+.mb-blk{position:absolute;box-sizing:border-box;border-radius:8px;padding:4px 8px;overflow:hidden;cursor:pointer;
+  background:color-mix(in srgb,var(--accent) 18%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-left:3px solid var(--accent);font-size:13px;line-height:1.25}
+.mb-blk.done{opacity:.6}
+.mb-blk.done .t{text-decoration:line-through}
+.mb-blk small{display:block;font-size:11px;opacity:.75}
+.mb-blk.short{display:flex;align-items:center;gap:8px;padding-top:0;padding-bottom:0}
+.mb-blk.short .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-blk.short small{display:inline;flex:none}
+.mb-now{position:absolute;left:-4px;right:0;border-top:2px solid var(--accent);z-index:3}
+.mb-now::before{content:'';position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+/* item sheet */
+.mb-sheet-bg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.mb-sheet-bg.open{display:flex}
+.mb-sheet{width:min(560px,100%);max-height:92vh;overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:mbUp .2s ease-out}
+@keyframes mbUp{from{transform:translateY(30px);opacity:0}}
+.mb-sh-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mb-sh-head .d{flex:1;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.mb-sh-main{display:flex;gap:10px;align-items:flex-start}
+.mb-sh-main textarea{flex:1;font-size:16px;line-height:1.4;min-height:64px;resize:none;padding:9px 11px}
+.mb-sh-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--border)}
+.mb-sh-row > .lb{width:74px;flex:none;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.mb-circ{width:38px;height:38px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));background:none;color:var(--muted);font-weight:700;font-size:15px}
+.mb-circ.on{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
+.mb-daychip{min-width:42px;height:36px;border-radius:9px;border:1px solid var(--border);background:none;color:var(--muted);font-weight:700;font-size:13px;padding:0 6px}
+.mb-daychip.here{background:rgba(242,162,74,.16);color:var(--accent);border-color:transparent}
+.mb-daychip.copy{border-style:dashed}
+.mb-sh-row input[type=time],.mb-sh-row select{font-size:16px;padding:8px 10px;height:42px}
+.mb-sh-foot{display:flex;gap:10px;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);margin-top:2px}
+.mb-sh-foot button{min-height:44px;padding:0 18px}
+.mb-note{font-size:12.5px;color:var(--muted);width:100%}
 </style>
 </head>
 <body>
 
 <div class="appbar">
-  <div class="brand"><span class="brand-lamp" aria-hidden="true"></span><span>Chiaro Tinker Tools<small>a personal tool belt &amp; studio · CTT Mobile v0.13.2</small></span></div>
+  <div class="brand"><span class="brand-lamp" aria-hidden="true"></span><span>Chiaro Tinker Tools<small>a personal tool belt &amp; studio · CTT Mobile v0.14.0</small></span></div>
   <div class="maintabs">
+    <!-- v0.14.0: three rooms on the phone — the day's arc. Journal and Time Card live in the ✦ fan. -->
     <div class="maintab active" data-m="opening" onclick="switchMain('opening')">Opening</div>
-    <div class="maintab" data-m="journal" onclick="switchMain('journal')">Project Journal</div>
-    <div class="maintab" data-m="timecard" onclick="switchMain('timecard')">Time Card</div>
     <div class="maintab" data-m="blueprint" onclick="switchMain('blueprint')">Blueprint</div>
     <div class="maintab" data-m="closing" onclick="switchMain('closing')">Closing</div>
   </div>
@@ -708,9 +785,9 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
     </div>
     <div class="open-side">
       <div class="panel">
-        <h3><span>Today's intentions</span><span class="muted" id="intProgress"></span></h3>
-        <div class="body" id="intentionRows"></div>
-        <div class="hint">No more than three — the big rocks, not the pebbles. Name what the session is for and the hours you mean to give it (from → to, e.g. 1100 → 1230). When it's met, that was enough.</div>
+        <h3><span>Catch it</span><span class="muted" id="catchNote"></span></h3>
+        <div class="body"><input type="text" id="catchIn" class="catch-in" enterkeyhint="done" placeholder="Something on your mind?" aria-label="Catch something for today’s Blueprint"></div>
+        <div class="hint">Lands in today’s <em>more</em> on the Blueprint, where the day lives.</div>
       </div>
       <div class="panel">
         <h3><span>The week, at a glance</span><button class="ghost small" onclick="switchMain('blueprint')">Open Blueprint →</button></h3>
@@ -932,23 +1009,36 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 
 <!-- ============================= BLUEPRINT ============================= -->
 <div class="main-pane" id="main-blueprint">
-<div class="wrap">
-  <div class="toolbar">
-    <div class="datectrl">
-      <button class="ghost small" onclick="weekShift(-7)">◀</button>
-      <span class="dow" id="weekLabel"></span>
-      <button class="ghost small" onclick="weekShift(7)">▶</button>
-      <button class="ghost small" onclick="weekToday()">This week</button>
+<div class="wrap mb-wrap">
+  <!-- v0.14.0: week (the three per day) → day (List | Calendar) → item sheet -->
+  <div id="mbWeek">
+    <div class="mb-bar">
+      <button class="ghost small" onclick="weekShift(-7)" aria-label="Previous week">◀</button>
+      <span class="mb-title" id="weekLabel"></span>
+      <button class="ghost small" onclick="weekShift(7)" aria-label="Next week">▶</button>
+      <button class="ghost small" onclick="weekToday()">Today</button>
     </div>
-    <span class="spacer"></span>
-    <button class="ghost small" onclick="copyWeekPlan()">Copy Week Plan</button>
+    <div class="mb-prog muted" id="weekProgress"></div>
+    <div class="mb-week" id="weekBoard"></div>
   </div>
-  <div class="panel">
-    <h3><span>The week's skeleton — three per day</span><span class="muted" id="weekProgress"></span></h3>
-    <div class="body"><div class="week-board" id="weekBoard"></div></div>
-    <div class="hint">Sketch the week — no more than three things per day. When a day goes sideways, come back here to re-ground: these were your priorities and your idea of the time. Go from here, not from the spiral.</div>
+  <div id="mbDay" class="hidden">
+    <div class="mb-bar">
+      <button class="ghost small" onclick="mbToWeek()">‹ Week</button>
+      <span class="mb-title" id="mbDayTitle"></span>
+      <button class="ghost small" onclick="mbStepDay(-1)" aria-label="Previous day">◀</button>
+      <button class="ghost small" onclick="mbStepDay(1)" aria-label="Next day">▶</button>
+    </div>
+    <div class="mb-seg" role="group" aria-label="View">
+      <button type="button" data-v="list" onclick="mbSetMode('list')">List</button>
+      <button type="button" data-v="cal" onclick="mbSetMode('cal')">Calendar</button>
+    </div>
+    <div id="mbList"></div>
+    <div id="mbCal" class="hidden"></div>
   </div>
 </div>
+</div>
+<div class="mb-sheet-bg" id="mbSheetBg" onclick="if(event.target===this) mbCloseSheet()">
+  <div class="mb-sheet" id="mbSheet" role="dialog" aria-modal="true" aria-label="Item"></div>
 </div>
 
 <!-- ========================== POCKET FAB ========================== -->
@@ -956,6 +1046,8 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 <div class="fab" id="fab">
   <button type="button" class="fab-item" tabindex="-1" onclick="fabPick('scratch')" aria-label="Scratch sheet"><span class="fab-ico">▦</span><span class="fab-lbl">Scratch</span></button>
   <button type="button" class="fab-item" tabindex="-1" onclick="fabPick('bell')" aria-label="Tinker's bell"><span class="fab-ico">🔔</span><span class="fab-lbl">Bell</span></button>
+  <button type="button" class="fab-item" tabindex="-1" onclick="fabPick('journal')" aria-label="Project Journal"><span class="fab-ico">📓</span><span class="fab-lbl">Journal</span></button>
+  <button type="button" class="fab-item" tabindex="-1" onclick="fabPick('timecard')" aria-label="Time Card"><span class="fab-ico">⏲</span><span class="fab-lbl">Time Card</span></button>
   <button type="button" class="fab-main" id="fabMain" onclick="fabToggle()" aria-label="Pocket tools" aria-expanded="false"><span>✦</span></button>
 </div>
 <!-- ======================= PRIMES (pocket tool) ======================= -->
@@ -1018,8 +1110,8 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 <!-- ============================= CLOSING ============================= -->
 <div class="main-pane" id="main-closing">
   <div class="close-room">
-    <div class="close-title">The day is held.</div>
-    <div class="close-sub" id="closePrompt">Everything below keeps until you return. Take the lamp — go be with them.</div>
+    <div class="close-title">The reward of a thing well done is to have done it.</div>
+    <div class="close-sub" id="closePrompt" style="max-width:60ch">— Ralph Waldo Emerson, <em>Essays: Second Series</em> (1844)</div>
     <div class="close-card" id="closeLedger"></div>
     <div class="close-enough">
       <div id="enoughWrap"></div>
@@ -1412,8 +1504,13 @@ body.fab-hide .fab{display:none}   /* typing: never sit on a text field above th
 
 <script>
 /* =====================================================================
-   Chiaro Tinker Tools — Mobile · CTT Mobile v0.13.2 — the mobile surface of
-   CTT. v0.13.2: Primes leaves the pocket FAB (it's a native iPhone app now);
+   Chiaro Tinker Tools — Mobile · CTT Mobile v0.14.0 — the mobile surface of
+   CTT. v0.14.0: the phone resurfaced around the Blueprint. Three rooms (Opening ·
+   Blueprint · Closing); Journal and Time Card move into the ✦ fan. Blueprint: week
+   (the three + a more chip) → day (List | Calendar) → an item sheet (full text, check,
+   ① ② ③, W/P, day, a start time + 15-min duration). Opening: Catch it. Closing as on
+   desktop v0.15.0 (done / still open / the next workday's three, under Emerson).
+   v0.13.2: Primes leaves the pocket FAB (it's a native iPhone app now);
    its code, db.primes (lockstep) and the #primes link stay. v0.13.1: carries db.weeks (desktop v0.14.0's week focus) — schema lockstep;
    this surface doesn't render it yet.
    v0.13.0: the pocket FAB gains a third tool, the Bell: full-screen tinker's
@@ -2984,51 +3081,254 @@ function weekDates(){
   const dt=new Date(y,m-1,d); dt.setDate(dt.getDate()-dt.getDay());   // back to Sunday
   return Array.from({length:7},(_,i)=>{ const x=new Date(dt); x.setDate(dt.getDate()+i); return iso(x); });
 }
-function renderBlueprint(){
-  const days=weekDates(); const today=todayStr();
-  document.getElementById('weekLabel').textContent='Week of '+dowName(days[0]);
+/* ===== v0.14.0 — the phone Blueprint, rebuilt for how it's used =====
+   WEEK shows only each day's three, with a "N more" chip; tapping a day (or
+   its chip) opens the DAY: a List (the three, then more with W/P filter and
+   a by-time sort) or a Calendar (the day's blocks on an hour grid). Tapping
+   any item or block opens the ITEM SHEET: the full text, its check, ① ② ③,
+   W / P, the day it lives on, and its place on the calendar (a start time
+   and a duration in 15-minute steps). No dragging on the phone — every
+   change is a tap. Same data as desktop: day.win items (id/tag optional),
+   db.blocks [{id,s,e,text,ref}]. Helpers below are desktop's, ported. */
+// NB: on mobile, shiftDay(n) is the Time Card's day stepper — date math for the
+// Blueprint uses dayPlus(ds,n) so the two can never be confused.
+function dayPlus(ds,n){ const [y,m,d]=ds.split('-').map(Number); return iso(new Date(y,m-1,d+n)); }
+function fmtMin(m){ m=Math.round(m); const h=Math.floor(m/60)%24, mm=m%60;
+  return ((h%12)||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?' AM':' PM'); }
+function shortDay(ds){ const [y,m,d]=ds.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short'})+' '+m+'/'+d; }
+function dmBlocks(ds,create){ if(!Array.isArray(db.blocks[ds])){ if(!create) return []; db.blocks[ds]=[]; } return db.blocks[ds]; }
+function planId(w){ if(!w.id) w.id=uid(); return w.id; }
+const itemTag=w=>(w&&(w.tag==='w'||w.tag==='p'))?w.tag:(/^\s*\d{1,2}\s*p\s*[-–—:]/i.test((w&&w.text)||'')?'p':'w');
+function nextWorkday(ds){ let d=dayPlus(ds,1); for(let k=0;k<7;k++){ const w=new Date(d+'T12:00').getDay(); if(w>0&&w<6) return d; d=dayPlus(d,1); } return dayPlus(ds,1); }
+function placedMap(ds){ const m={}; dmBlocks(ds,false).forEach(bk=>{ if(bk.ref&&(m[bk.ref]==null||bk.s<m[bk.ref])) m[bk.ref]=bk.s; }); return m; }
+// Move an item to another day (desktop's rules): one of the three keeps its rank
+// when the target has an open slot among its three, else it joins more. A
+// CHECKED item carries instead: it stays checked here and an unchecked copy
+// lands there. Returns {carry,id} or null.
+function moveItem(ds,i,to){ const src=getDay(ds), it=src.win[i]; if(!it||!(it.text||'').trim()) return null;
+  const carry=!!it.done;
+  const dst=getDay(to); ensurePlan(dst); while(dst.win.length<3) dst.win.push({text:'',done:false});
+  if(carry&&dst.win.some(w=>w&&!w.done&&(w.text||'').trim()===it.text.trim())){ flash('Already on '+shortDay(to)+', unchecked'); return null; }
+  const moved=carry?{id:uid(),text:it.text,done:false}:{id:it.id||uid(),text:it.text,done:false};
+  if(it.tag) moved.tag=it.tag;
+  if(!carry){ if(i<3) src.win[i]={text:'',done:false}; else src.win.splice(i,1); }
+  const gap=i<3?dst.win.slice(0,3).findIndex(w=>!w||!(w.text||'').trim()):-1;
+  if(gap>=0) dst.win[gap]=moved; else dst.win.push(moved);
+  save(); flash((carry?'Carried to ':'Moved to ')+shortDay(to)+(gap>=0?'':' · in more'));
+  return {carry:carry,id:moved.id}; }
+function setPriority(ds,i,k){ const d=getDay(ds); ensurePlan(d); while(d.win.length<3) d.win.push({text:'',done:false});
+  if(i===k||!d.win[i]||!(d.win[i].text||'').trim()) return;
+  const it=d.win[i], occ=d.win[k], had=!!(occ&&(occ.text||'').trim());
+  if(i<3){ d.win[i]=occ||{text:'',done:false}; d.win[k]=it; }
+  else { d.win[k]=it; if(had) d.win[i]=occ; else d.win.splice(i,1); }
+  save(); flash('#'+(k+1)+(had&&i>=3?' · the old #'+(k+1)+' moved to more':'')); }
+function unPriority(ds,i){ const d=getDay(ds); if(i>2||!d.win[i]||!(d.win[i].text||'').trim()) return;
+  const it=d.win[i]; d.win[i]={text:'',done:false}; while(d.win.length<3) d.win.push({text:'',done:false});
+  d.win.splice(3,0,it); save(); flash('Back in more · #'+(i+1)+' is open'); }
+function removeItem(ds,i){ const d=getDay(ds); if(i<3) d.win[i]={text:'',done:false}; else d.win.splice(i,1); save(); }
+
+let mbView='week', mbDs=null, mbMode='list', mbFilter='all', mbSortTime=false, mbSheet=null;
+function renderBlueprint(){ if(mbView==='day'&&mbDs) renderMbDay(); else renderMbWeek(); }
+function mbRefresh(){ renderBlueprint(); }
+const MB_PH=['First thing','Then','One more, if it earns it'];
+function mbRow(ds,i,w,pm,num){ const filled=!!(w&&(w.text||'').trim());
+  const r=document.createElement('div'); r.className='mb-row'+(filled?'':' empty')+(filled&&w.done?' done':'');
+  if(num){ const n=document.createElement('span'); n.className='wbm-n'; n.textContent=i+1; r.appendChild(n); }
+  if(filled){ const ck=makeCheck(!!w.done,null,dn=>{ planSlot(getDay(ds),i).done=dn; r.classList.toggle('done',dn); save(); updateWeekProgress(); }); r.appendChild(ck.wrap); }
+  const t=document.createElement('button'); t.type='button'; t.className='mb-txt';
+  t.textContent=filled?w.text:'+ '+(i<3?MB_PH[i]:'add');
+  t.onclick=()=>filled?mbOpenItem(ds,planId(w)):mbOpenNew(ds,i);
+  r.appendChild(t);
+  if(filled&&pm[w.id]!=null){ const tm=document.createElement('span'); tm.className='mb-time'; tm.textContent=fmtMin(pm[w.id]); r.appendChild(tm); }
+  if(filled&&itemTag(w)==='p'){ const g=document.createElement('span'); g.className='mb-tagdot'; g.textContent='P'; g.title='Personal'; r.appendChild(g); }
+  return r; }
+function renderMbWeek(){
+  document.getElementById('mbWeek').classList.remove('hidden'); document.getElementById('mbDay').classList.add('hidden');
+  const days=weekDates(), today=todayStr();
+  document.getElementById('weekLabel').textContent='Week of '+shortDay(days[0]);
   const board=document.getElementById('weekBoard'); board.innerHTML='';
-  days.forEach(ds=>{
-    const day=db.timecard.days[ds];   // read-only peek; the day is only created once something is typed
-    const [y,m,d]=ds.split('-').map(Number);
-    const col=document.createElement('div'); col.className='wb-day'+(ds===today?' today':'');
-    const h=document.createElement('h4');
-    const wd=document.createElement('span'); wd.textContent=new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short'});
-    const md=document.createElement('span'); md.textContent=m+'/'+d;
-    h.append(wd,md); col.appendChild(h);
-    let n=3; if(day&&Array.isArray(day.win)) day.win.forEach((w,i)=>{ if(w&&(w.text||'').trim()&&i>=n) n=i+1; });   // legacy days may hold >3
-    for(let i=0;i<n;i++){
-      const item=(day&&day.win&&day.win[i])||{text:'',done:false};
-      const row=document.createElement('div'); row.className='wb-slot';
-      const lw=document.createElement('span'); lw.className='ck-label'+(item.done?' ck-done':'');
-      const tx=document.createElement('input'); tx.type='text'; tx.value=item.text||''; tx.placeholder='·'; lw.appendChild(tx);
-      const ck=makeCheck(!!item.done, lw, dn=>{ const dd=getDay(ds); planSlot(dd,i).text=tx.value; planSlot(dd,i).done=dn;
-        updateWeekProgress(); renderPlanMini(); save(); });
-      let tt=null; tx.addEventListener('input',()=>{ clearTimeout(tt); tt=setTimeout(()=>{ const dd=getDay(ds);
-        if(planSlot(dd,i).text!==tx.value){ planSlot(dd,i).text=tx.value; save(); } },800); });
-      tx.addEventListener('change',()=>{ const dd=getDay(ds); planSlot(dd,i).text=tx.value; save(); updateWeekProgress(); renderPlanMini(); });
-      row.append(ck.wrap,lw); col.appendChild(row);
-    }
-    // Daily notes — a brain-dump drawer under the three things. Default
-    // hidden: thoughts are held, the day's focus stays the three. Lives on
-    // day.note (legacy days simply lack it).
-    const nbtn=document.createElement('button'); nbtn.type='button'; nbtn.className='ghost small wb-note-btn';
-    const setLbl=()=>{ const has=!!(((db.timecard.days[ds]||{}).note)||'').trim();
-      nbtn.innerHTML='✎ notes'+(has?' <span class="wb-note-dot">·</span>':''); };
-    const ta=document.createElement('textarea'); ta.className='wb-note';
-    ta.placeholder='Brain-dump for the day — held here, out of the way.';
-    ta.value=(day&&day.note)||''; ta.style.display='none';
-    let nt=null; const commitNote=()=>{ const dd=getDay(ds); if(dd.note!==ta.value){ dd.note=ta.value; save(); } setLbl(); };
-    ta.addEventListener('input',()=>{ clearTimeout(nt); nt=setTimeout(commitNote,800); });
-    ta.addEventListener('change',commitNote);
-    nbtn.onclick=()=>{ const open=ta.style.display!=='none';
-      ta.style.display=open?'none':'block'; if(!open) ta.focus(); };
-    setLbl();
-    col.append(nbtn,ta);
-    board.appendChild(col);
-  });
-  updateWeekProgress();
-}
+  days.forEach(ds=>{ const day=db.timecard.days[ds], win=(day&&day.win)||[], pm=placedMap(ds);
+    const card=document.createElement('div'); card.className='mb-dcard'+(ds===today?' today':''); card.dataset.ds=ds;
+    const h=document.createElement('button'); h.type='button'; h.className='mb-dhead';
+    const nMore=win.slice(3).filter(w=>w&&(w.text||'').trim()).length;
+    const lbl=document.createElement('span'); lbl.textContent=new Date(ds+'T12:00').toLocaleDateString(undefined,{weekday:'long'})+' · '+ds.slice(5).replace('-','/').replace(/^0/,'');
+    const sp=document.createElement('span'); sp.className='sp';
+    const chip=document.createElement('span'); chip.className='mb-chip'+(nMore?' has':''); chip.textContent=nMore?(nMore+' more ›'):'Open ›';
+    h.append(lbl,sp,chip); h.onclick=()=>mbOpenDay(ds); card.appendChild(h);
+    // the filled ones in rank order, then one "+ add" for the next open slot (an empty day stays one line tall)
+    const filled=[0,1,2].filter(k=>win[k]&&(win[k].text||'').trim()), gap=[0,1,2].find(k=>!(win[k]&&(win[k].text||'').trim()));
+    filled.forEach(k=>card.appendChild(mbRow(ds,k,win[k],pm,false)));
+    if(gap!=null) card.appendChild(mbRow(ds,gap,null,pm,false));
+    board.appendChild(card); });
+  updateWeekProgress(); }
+function mbOpenDay(ds){ mbView='day'; mbDs=ds; renderMbDay(); try{ window.scrollTo(0,0); }catch(_){} }
+function mbToWeek(){ mbView='week'; if(mbDs) weekAnchor=mbDs; renderMbWeek(); }
+function mbStepDay(n){ mbDs=dayPlus(mbDs,n); renderMbDay(); }
+function mbSetMode(m){ mbMode=m; renderMbDay(); }
+function renderMbDay(){
+  document.getElementById('mbWeek').classList.add('hidden'); document.getElementById('mbDay').classList.remove('hidden');
+  document.getElementById('mbDayTitle').textContent=new Date(mbDs+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+(mbDs===todayStr()?' · today':'');
+  document.querySelectorAll('#mbDay .mb-seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===mbMode));
+  document.getElementById('mbList').classList.toggle('hidden',mbMode!=='list'); document.getElementById('mbCal').classList.toggle('hidden',mbMode!=='cal');
+  if(mbMode==='list') renderMbList(); else renderMbCal(); }
+function renderMbList(){ const box=document.getElementById('mbList'); box.innerHTML='';
+  const ds=mbDs, day=db.timecard.days[ds], win=(day&&day.win)||[], pm=placedMap(ds);
+  const s1=document.createElement('div'); s1.className='mb-sec';
+  const h1=document.createElement('div'); h1.className='mb-sub'; h1.textContent='The three'; s1.appendChild(h1);
+  for(let k=0;k<3;k++) s1.appendChild(mbRow(ds,k,win[k],pm,true));
+  box.appendChild(s1);
+  const idx=[]; win.forEach((w,i)=>{ if(i>=3&&w&&(w.text||'').trim()) idx.push(i); });
+  const s2=document.createElement('div'); s2.className='mb-sec';
+  const h2=document.createElement('div'); h2.className='mb-sub'; h2.append('More');
+  if(idx.length){ const nW=idx.filter(i=>itemTag(win[i])==='w').length;
+    const sp=document.createElement('span'); sp.className='sp'; h2.appendChild(sp);
+    [['all','All',idx.length],['w','Work',nW],['p','Personal',idx.length-nW]].forEach(([k,l,n])=>{ const b=document.createElement('button'); b.type='button';
+      b.className='mb-pill'+(mbFilter===k?' on':''); b.textContent=l+' '+n; b.onclick=()=>{ mbFilter=k; renderMbList(); }; h2.appendChild(b); });
+    const t=document.createElement('button'); t.type='button'; t.className='mb-pill'+(mbSortTime?' on':''); t.textContent='⏱'; t.title='Scheduled first, by time';
+    t.setAttribute('aria-label','Sort by time'); t.onclick=()=>{ mbSortTime=!mbSortTime; renderMbList(); }; h2.appendChild(t); }
+  s2.appendChild(h2);
+  let shown=mbFilter==='all'?idx:idx.filter(i=>itemTag(win[i])===mbFilter);
+  if(mbSortTime){ const at=i=>{ const v=pm[win[i].id]; return v==null?Infinity:v; }; shown=shown.slice().sort((a,b)=>at(a)-at(b)); }
+  if(!idx.length){ const e=document.createElement('div'); e.className='mb-empty'; e.textContent='Nothing past the three.'; s2.appendChild(e); }
+  else if(!shown.length){ const e=document.createElement('div'); e.className='mb-empty'; e.textContent='Nothing '+(mbFilter==='p'?'personal':'work')+' in more.'; s2.appendChild(e); }
+  shown.forEach(i=>s2.appendChild(mbRow(ds,i,win[i],pm,false)));
+  const add=document.createElement('input'); add.type='text'; add.className='mb-add'; add.placeholder='+ add an item'; add.enterKeyHint='done'; add.setAttribute('aria-label','Add an item to this day');
+  add.addEventListener('keydown',e=>{ if(e.key!=='Enter') return; e.preventDefault(); const v=add.value.trim(); if(!v) return;
+    const d=getDay(ds); ensurePlan(d); while(d.win.length<3) d.win.push({text:'',done:false});
+    const it={id:uid(),text:v,done:false}; if(mbFilter!=='all'&&itemTag(it)!==mbFilter) it.tag=mbFilter;
+    d.win.push(it); save(); renderMbList(); const a2=document.querySelector('#mbList .mb-add'); if(a2) a2.focus(); });
+  s2.appendChild(add); box.appendChild(s2); }
+const MB_PPM=0.9;   // 54px an hour
+function renderMbCal(){ const box=document.getElementById('mbCal'); box.innerHTML='';
+  const ds=mbDs, day=db.timecard.days[ds], win=(day&&day.win)||[], blocks=dmBlocks(ds,false).slice().sort((a,b)=>a.s-b.s||b.e-a.e);
+  const byId={}; win.forEach((w,i)=>{ if(w&&w.id) byId[w.id]={w,i}; });
+  const placed=new Set(blocks.map(b=>b.ref).filter(Boolean));
+  const unsched=win.map((w,i)=>({w,i})).filter(x=>x.w&&(x.w.text||'').trim()&&!x.w.done&&!(x.w.id&&placed.has(x.w.id)));
+  if(unsched.length){ const u=document.createElement('div'); u.className='mb-unsched';
+    const l=document.createElement('div'); l.className='mb-sub'; l.style.width='100%'; l.textContent='Not on the calendar yet · '+unsched.length; u.appendChild(l);
+    unsched.forEach(({w})=>{ const b=document.createElement('button'); b.type='button'; b.textContent=w.text; b.onclick=()=>mbOpenItem(ds,planId(w)); u.appendChild(b); });
+    box.appendChild(u); }
+  let r0=7*60, r1=19*60; blocks.forEach(b=>{ r0=Math.min(r0,Math.floor(b.s/60)*60); r1=Math.max(r1,Math.ceil(b.e/60)*60); });
+  const cal=document.createElement('div'); cal.className='mb-cal'; cal.style.height=((r1-r0)*MB_PPM)+'px';
+  for(let m=r0;m<=r1;m+=60){ const h=document.createElement('div'); h.className='mb-hr'; h.style.top=((m-r0)*MB_PPM)+'px';
+    const sp=document.createElement('span'); sp.textContent=fmtMin(m); h.appendChild(sp); cal.appendChild(h); }
+  // side-by-side lanes for overlaps (desktop's rule, simplified)
+  let cluster=[], end=-1, lanes=[]; const flush=()=>{ cluster.forEach(c=>c.n=lanes.length); cluster=[]; lanes=[]; };
+  const laid=blocks.map(b=>({b}));
+  laid.forEach(x=>{ const e=Math.max(x.b.e,x.b.s+20); if(cluster.length&&x.b.s>=end) flush();
+    let li=lanes.findIndex(v=>v<=x.b.s); if(li<0){ li=lanes.length; lanes.push(e); } else lanes[li]=e; x.lane=li; cluster.push(x); end=Math.max(end,e); });
+  if(cluster.length) flush();
+  laid.forEach(x=>{ const b=x.b, ref=b.ref&&byId[b.ref], w=ref&&ref.w;
+    const el=document.createElement('div'); el.className='mb-blk'+(w&&w.done?' done':'')+((b.e-b.s)<45?' short':''); el.dataset.id=b.id;
+    el.style.top=((b.s-r0)*MB_PPM)+'px'; el.style.height=Math.max(22,(b.e-b.s)*MB_PPM-2)+'px';
+    const wd=100/(x.n||1); el.style.left='calc('+(wd*x.lane)+'% + 3px)'; el.style.width='calc('+wd+'% - 6px)';
+    const t=document.createElement('span'); t.className='t'; t.textContent=(w?w.text:(b.text||'Untitled'));
+    const sm=document.createElement('small'); sm.textContent=fmtMin(b.s)+' – '+fmtMin(b.e);
+    el.append(t,sm); el.onclick=()=>w?mbOpenItem(ds,w.id):mbOpenBlock(ds,b.id); cal.appendChild(el); });
+  if(ds===todayStr()){ const n=new Date(), nm=n.getHours()*60+n.getMinutes(); if(nm>=r0&&nm<=r1){ const l=document.createElement('div'); l.className='mb-now'; l.style.top=((nm-r0)*MB_PPM)+'px'; cal.appendChild(l); } }
+  if(!blocks.length){ const e=document.createElement('div'); e.className='mb-empty'; e.textContent='Nothing on the calendar. Open an item and give it a time.'; box.appendChild(e); }
+  box.appendChild(cal); }
+
+/* ---- the item sheet ---- */
+function mbFind(ds,id){ const d=db.timecard.days[ds]; return ((d&&d.win)||[]).findIndex(w=>w&&w.id===id); }
+function mbOpenItem(ds,id){ mbSheet={ds:ds,id:id}; mbShowSheet(); }
+function mbOpenNew(ds,at){ mbSheet={ds:ds,newAt:at}; mbShowSheet(); }
+function mbOpenBlock(ds,bid){ mbSheet={ds:ds,blk:bid}; mbShowSheet(); }
+function mbShowSheet(){ document.getElementById('mbSheetBg').classList.add('open'); renderMbSheet(); }
+function mbCloseSheet(){ const st=mbSheet; if(st&&st.flush) st.flush();
+  if(st&&st.id){ const i=mbFind(st.ds,st.id), d=db.timecard.days[st.ds]; if(i>=0&&!(d.win[i].text||'').trim()){ removeItem(st.ds,i); } }   // an emptied item leaves
+  document.getElementById('mbSheetBg').classList.remove('open'); mbSheet=null; mbRefresh(); }
+const toHM=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const fromHM=v=>{ const m=/^(\d{1,2}):(\d{2})/.exec(v||''); return m?(+m[1])*60+(+m[2]):null; };
+function mbDurSelect(cur){ const sel=document.createElement('select'); sel.setAttribute('aria-label','Duration');
+  for(let m=15;m<=480;m+=15){ const o=document.createElement('option'); o.value=m; const h=Math.floor(m/60), r=m%60;
+    o.textContent=(h?h+' h':'')+(h&&r?' ':'')+(r?r+' min':''); if(m===cur) o.selected=true; sel.appendChild(o); }
+  if(![...sel.options].some(o=>o.selected)){ const o=document.createElement('option'); o.value=cur; o.textContent=cur+' min'; o.selected=true; sel.appendChild(o); }
+  return sel; }
+function mbSheetRow(label){ const r=document.createElement('div'); r.className='mb-sh-row'; const l=document.createElement('span'); l.className='lb'; l.textContent=label; r.appendChild(l); return r; }
+function renderMbSheet(){ const sh=document.getElementById('mbSheet'), st=mbSheet; sh.innerHTML=''; if(!st) return;
+  const ds=st.ds, head=document.createElement('div'); head.className='mb-sh-head';
+  const d=document.createElement('span'); d.className='d'; d.textContent=new Date(ds+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+  const x=document.createElement('button'); x.type='button'; x.className='ghost small'; x.textContent='Done'; x.onclick=mbCloseSheet;
+  head.append(d,x); sh.appendChild(head);
+  // a new item: write it, then everything else opens up
+  if(st.newAt!=null){ const main=document.createElement('div'); main.className='mb-sh-main';
+    const ta=document.createElement('textarea'); ta.placeholder=st.newAt<3?MB_PH[st.newAt]:'What is it?'; main.appendChild(ta); sh.appendChild(main);
+    const f=document.createElement('div'); f.className='mb-sh-foot';
+    const add=document.createElement('button'); add.type='button'; add.textContent=st.newAt<3?'Set as #'+(st.newAt+1):'Add';
+    add.onclick=()=>{ const v=ta.value.trim(); if(!v){ ta.focus(); return; } const dd=getDay(ds); ensurePlan(dd); while(dd.win.length<3) dd.win.push({text:'',done:false});
+      const it={id:uid(),text:v,done:false}; if(st.newAt<3) dd.win[st.newAt]=it; else dd.win.push(it); save(); mbSheet={ds:ds,id:it.id}; renderMbSheet(); mbRefresh(); };
+    f.append(document.createElement('span'),add); sh.appendChild(f); setTimeout(()=>ta.focus(),60); return; }
+  // a block with no item behind it
+  if(st.blk){ const b=dmBlocks(ds,false).find(q=>q.id===st.blk); if(!b){ mbCloseSheet(); return; }
+    const main=document.createElement('div'); main.className='mb-sh-main'; const ta=document.createElement('textarea'); ta.value=b.text||''; ta.placeholder='Untitled block';
+    ta.addEventListener('input',()=>{ b.text=ta.value; save(); }); main.appendChild(ta); sh.appendChild(main);
+    const r=mbSheetRow('Time'); const ti=document.createElement('input'); ti.type='time'; ti.step=900; ti.value=toHM(b.s); const du=mbDurSelect(b.e-b.s);
+    const upd=()=>{ const s0=fromHM(ti.value); if(s0==null) return; const len=+du.value; b.s=s0; b.e=Math.min(1440,s0+len); save(); };
+    ti.addEventListener('change',upd); du.addEventListener('change',upd); r.append(ti,du); sh.appendChild(r);
+    const f=document.createElement('div'); f.className='mb-sh-foot'; const del=document.createElement('button'); del.type='button'; del.className='danger'; del.textContent='Delete block';
+    del.onclick=()=>{ const a=dmBlocks(ds,false), k=a.findIndex(q=>q.id===b.id); if(k>=0) a.splice(k,1); if(!a.length) delete db.blocks[ds]; save(); mbCloseSheet(); };
+    f.append(del,document.createElement('span')); sh.appendChild(f); return; }
+  // an item
+  const i=mbFind(ds,st.id); if(i<0){ mbCloseSheet(); return; }
+  const dd=getDay(ds), w=dd.win[i];
+  const main=document.createElement('div'); main.className='mb-sh-main';
+  const ta=document.createElement('textarea'); ta.value=w.text; ta.setAttribute('aria-label','Item');
+  const ck=makeCheck(!!w.done,null,dn=>{ w.done=dn; save(); updateWeekProgress(); setTimeout(renderMbSheet,350); });
+  let tt=null; const flushTxt=()=>{ clearTimeout(tt); if(w.text!==ta.value){ w.text=ta.value; dmBlocks(ds,false).forEach(b=>{ if(b.ref===w.id) b.text=ta.value; }); save(); } };
+  st.flush=flushTxt; ta.addEventListener('input',()=>{ clearTimeout(tt); tt=setTimeout(flushTxt,600); }); ta.addEventListener('blur',flushTxt);
+  const fit=()=>{ ta.style.height='auto'; ta.style.height=Math.min(220,ta.scrollHeight+2)+'px'; }; ta.addEventListener('input',fit); setTimeout(fit,0);
+  main.append(ck.wrap,ta); sh.appendChild(main);
+  const act=fn=>{ flushTxt(); fn(); renderMbSheet(); mbRefresh(); };
+  // ① ② ③
+  const rp=mbSheetRow('Priority');
+  [0,1,2].forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.className='mb-circ'+(i===k?' on':''); b.textContent=k+1;
+    b.setAttribute('aria-label',i===k?'Priority '+(k+1)+', tap to send back to more':'Make it priority '+(k+1));
+    b.onclick=()=>act(()=>{ const j=mbFind(ds,st.id); if(j===k) unPriority(ds,j); else setPriority(ds,j,k); }); rp.appendChild(b); });
+  if(i>=3){ const n=document.createElement('span'); n.className='mb-note'; n.textContent='In more. Tap a number to make it one of the three.'; rp.appendChild(n); }
+  sh.appendChild(rp);
+  // W / P
+  const rt=mbSheetRow('Tag'); const cur=itemTag(w);
+  [['w','Work'],['p','Personal']].forEach(([k,l])=>{ const b=document.createElement('button'); b.type='button'; b.className='mb-pill'+(cur===k?' on':''); b.style.fontSize='14px'; b.style.padding='8px 14px';
+    b.textContent=l; b.onclick=()=>act(()=>{ w.tag=k; save(); }); rt.appendChild(b); });
+  sh.appendChild(rt);
+  // the day it lives on
+  const rd=mbSheetRow('Day'); const [y,m,dn]=ds.split('-').map(Number); const sun=dayPlus(ds,-new Date(y,m-1,dn).getDay());
+  for(let k=0;k<7;k++){ const to=dayPlus(sun,k); const b=document.createElement('button'); b.type='button';
+    b.className='mb-daychip'+(to===ds?' here':'')+(w.done&&to!==ds?' copy':''); b.textContent=new Date(to+'T12:00').toLocaleDateString(undefined,{weekday:'short'}).slice(0,3);
+    b.disabled=to===ds; b.onclick=()=>act(()=>{ const j=mbFind(ds,st.id), r=moveItem(ds,j,to); if(r&&!r.carry){ st.ds=to; } });
+    rd.appendChild(b); }
+  const nx=document.createElement('button'); nx.type='button'; nx.className='mb-daychip'+(w.done?' copy':''); nx.textContent='Next wk'; nx.title='Same weekday next week';
+  nx.onclick=()=>act(()=>{ const j=mbFind(ds,st.id), to=dayPlus(ds,7), r=moveItem(ds,j,to); if(r&&!r.carry) st.ds=to; }); rd.appendChild(nx);
+  if(w.done){ const n=document.createElement('span'); n.className='mb-note'; n.textContent='It’s checked: another day gets an unchecked copy, and this one stays.'; rd.appendChild(n); }
+  sh.appendChild(rd);
+  // the calendar
+  const rc=mbSheetRow('Calendar'); const blk=dmBlocks(ds,false).filter(b=>b.ref===w.id).sort((a,b)=>a.s-b.s)[0];
+  const now=new Date(), nowM=now.getHours()*60+now.getMinutes();
+  const defS=blk?blk.s:(ds===todayStr()?Math.min(1425,Math.ceil(nowM/15)*15):540);
+  const ti=document.createElement('input'); ti.type='time'; ti.step=900; ti.value=toHM(defS); ti.setAttribute('aria-label','Start');
+  const du=mbDurSelect(blk?(blk.e-blk.s):30);
+  rc.append(ti,du);
+  if(blk){ const upd=()=>{ const s0=fromHM(ti.value); if(s0==null) return; blk.s=s0; blk.e=Math.min(1440,s0+(+du.value)); save(); mbRefresh(); };
+    ti.addEventListener('change',upd); du.addEventListener('change',upd);
+    const off=document.createElement('button'); off.type='button'; off.className='ghost small'; off.textContent='Remove'; off.onclick=()=>act(()=>{ const a=dmBlocks(ds,false), k=a.indexOf(blk); if(k>=0) a.splice(k,1); if(!a.length) delete db.blocks[ds]; save(); });
+    const tb=document.createElement('button'); tb.type='button'; tb.className='ghost small'; tb.textContent='🔔 Timer';
+    tb.onclick=()=>{ flushTxt(); const left=(ds===todayStr()&&nowM>=blk.s&&nowM<blk.e)?(blk.e-nowM):(blk.e-blk.s);
+      mbCloseSheet(); if(typeof bellSet==='function'){ bellSet(Math.max(1,left),w.text); if(typeof bellStartPause==='function') bellStartPause(); fabBell(); } };
+    rc.append(off,tb); }
+  else { const add=document.createElement('button'); add.type='button'; add.textContent='Add to calendar';
+    add.onclick=()=>act(()=>{ const s0=fromHM(ti.value); if(s0==null) return; dmBlocks(ds,true).push({id:uid(),s:s0,e:Math.min(1440,s0+(+du.value)),text:w.text,ref:w.id}); save(); flash('On the calendar at '+fmtMin(s0)); });
+    rc.appendChild(add); }
+  sh.appendChild(rc);
+  // footer
+  const f=document.createElement('div'); f.className='mb-sh-foot';
+  const del=document.createElement('button'); del.type='button'; del.className='ghost'; del.textContent='Delete';
+  del.onclick=()=>{ if(del.dataset.arm!=='1'){ del.dataset.arm='1'; del.textContent='Tap again to delete'; del.className='danger'; return; }
+    const j=mbFind(ds,st.id); if(j>=0) removeItem(ds,j); mbSheet=null; document.getElementById('mbSheetBg').classList.remove('open'); mbRefresh(); };
+  const done=document.createElement('button'); done.type='button'; done.textContent='Done'; done.onclick=mbCloseSheet;
+  f.append(del,done); sh.appendChild(f); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&mbSheet) mbCloseSheet(); });
+
 function updateWeekProgress(){ let done=0,total=0;
   weekDates().forEach(ds=>{ const day=db.timecard.days[ds]; if(!day||!Array.isArray(day.win)) return;
     day.win.forEach(w=>{ if(w&&(w.text||'').trim()){ total++; if(w.done) done++; } }); });
@@ -3064,7 +3364,7 @@ function fabToggle(force){ const f=document.getElementById('fab'), open=(force!=
   f.classList.toggle('open',open); document.getElementById('fabScrim').classList.toggle('open',open);
   const m=document.getElementById('fabMain'); m.setAttribute('aria-expanded',open?'true':'false'); m.firstElementChild.textContent=open?'✕':'✦'; }
 function fabPick(k){ fabToggle(false);
-  if(k==='scratch') scratchToggle(true); else if(k==='primes') pcOpenPocket(); else if(k==='bell') fabBell(); }
+  if(k==='scratch') scratchToggle(true); else if(k==='primes') pcOpenPocket(); else if(k==='bell') fabBell(); else if(k==='journal'||k==='timecard') switchMain(k); }
 function fabBell(){   // the bell, full screen, from any room — ✕ returns to the room it came from
   const cur=document.querySelector('.maintab.active'), m=cur&&cur.dataset.m;
   bellReturn=(m&&m!=='timecard')?m:null;
@@ -3262,8 +3562,13 @@ function renderOpening(){
   const el=document.getElementById('openPrompt');
   el.textContent=pool[Math.floor(Math.random()*pool.length)];
   el.classList.remove('show');
-  renderIntentions(); renderGlance(); startOpenDraw();
+  renderCatch(); renderGlance(); startOpenDraw();   // v0.14.0: intentions retired from the room (db.intentions kept, unshown)
 }
+function renderCatch(){ const inp=document.getElementById('catchIn'); if(!inp||inp.dataset.wired) return; inp.dataset.wired='1';
+  inp.addEventListener('keydown',e=>{ if(e.key!=='Enter') return; e.preventDefault(); const v=inp.value.trim(); if(!v) return;
+    const d=getDay(todayStr()); ensurePlan(d); while(d.win.length<3) d.win.push({text:'',done:false});
+    d.win.push({id:uid(),text:v,done:false}); save(); inp.value=''; renderGlance();
+    const n=document.getElementById('catchNote'); n.textContent='Caught · on today’s Blueprint'; clearTimeout(n._t); n._t=setTimeout(()=>n.textContent='',2600); }); }
 function renderIntentions(){
   const date=todayStr(); const list=document.getElementById('intentionRows'); list.innerHTML='';
   const arr=db.intentions[date]||[];
@@ -3368,16 +3673,21 @@ function closeSec(title, extra){ const d=document.createElement('div'); d.classN
   if(extra){ const e=document.createElement('span'); e.className='muted'; e.textContent=extra; h.appendChild(e); }
   d.appendChild(h); return d; }
 function scratchLineCount(p){ return p.sections.reduce((a,s)=>a+(s.scratch||'').split('\n').filter(l=>l.trim()).length,0); }
+/* v0.14.0 — the Closing, as on desktop v0.15.0: done today / still open (check off or send on) / the next workday's three, under Emerson. */
+let closeTarget=null;   // the day "tomorrow" means here: the next workday unless stepped
+function closeCarryAll(){ const today=todayStr(), d=db.timecard.days[today]; if(!d||!d.win) return;
+  const open=[]; d.win.forEach((w,i)=>{ if(w&&(w.text||'').trim()&&!w.done) open.push(i); });
+  if(!open.length) return; const to=closeTarget, f0=flash; flash=()=>{};   // one note for the lot, not one per item
+  try{ open.slice().reverse().forEach(i=>moveItem(today,i,to,true)); } finally { flash=f0; }
+  flash('Sent '+open.length+' to '+shortDay(to)+' · they’ll be waiting'); renderClosing(); }
 function renderClosing(){
   buildNightField();
-  const pool=(db.prompts&&db.prompts.close&&db.prompts.close.length)?db.prompts.close:['The bench will hold it.'];
-  document.getElementById('closePrompt').textContent=pool[Math.floor(Math.random()*pool.length)];
   const el=document.getElementById('closeLedger'); el.innerHTML='';
   const today=todayStr();
+  if(!closeTarget||closeTarget<=today) closeTarget=nextWorkday(today);
+  const to=closeTarget, toName=new Date(to+'T12:00').toLocaleDateString(undefined,{weekday:'long'});
 
-  // "It was enough." — the enough-on-close mirror in its smallest honest form.
-  // Optional, daily by date key, no history ever surfaced: a streak is
-  // impossible by construction.
+  // "It was enough." — unchanged: optional, daily by date key, no history surfaced.
   const ew=document.getElementById('enoughWrap'); ew.innerHTML='';
   const enough=!!(db.closing[today]&&db.closing[today].enough);
   ew.parentElement.classList.toggle('done',enough);
@@ -3385,56 +3695,62 @@ function renderClosing(){
     ew.parentElement.classList.toggle('done',dn); save(); });
   ew.appendChild(eck.wrap);
 
-  // Intentions — met or entrusted; "failed" is not a word this room knows.
-  const ints=(db.intentions[today]||[]).filter(x=>x&&(x.text||'').trim());
-  const met=ints.filter(x=>x.done).length;
-  const sec1=closeSec("Today's intentions", ints.length?(met+' / '+ints.length+' met'):'');
-  if(!ints.length){ const m=document.createElement('div'); m.className='muted'; m.style.padding='4px 2px';
-    m.textContent='None named today — that is allowed.'; sec1.appendChild(m); }
-  ints.forEach(it=>{ const r=document.createElement('div'); r.className='close-row'+(it.done?' met':'');
-    const mk=document.createElement('span'); mk.className='close-mark'; mk.textContent=it.done?'✓':'◦';
-    const tx=document.createElement('span'); tx.className='txt'; tx.textContent=it.text;
-    r.append(mk,tx);
-    if(!it.done){ const e=document.createElement('span'); e.className='entrust'; e.textContent='entrusted — waiting on the shelf'; r.appendChild(e); }
-    sec1.appendChild(r); });
-  el.appendChild(sec1);
+  const day=db.timecard.days[today], win=(day&&day.win)||[];
+  const placedAt={}; dmBlocks(today,false).forEach(bk=>{ if(bk.ref&&(placedAt[bk.ref]==null||bk.s<placedAt[bk.ref])) placedAt[bk.ref]=bk.s; });
+  const items=win.map((w,i)=>({w,i})).filter(x=>x.w&&(x.w.text||'').trim());
+  const done=items.filter(x=>x.w.done), open=items.filter(x=>!x.w.done);
 
-  // Hours given — a statement, never a comparison.
-  const day=db.timecard.days[today]; const mins=day?catGrand(dayTotals(day).t):0;
-  const sec2=closeSec('Hours given');
-  const hl=document.createElement('div'); hl.className='close-line';
-  hl.textContent=mins?('You gave '+fmtH(mins)+' hours today.'):'No hours on the card today — it does not mind.';
-  sec2.appendChild(hl); el.appendChild(sec2);
+  // Completed
+  const s1=closeSec('Done today', done.length?String(done.length):'');
+  if(!done.length){ const m=document.createElement('div'); m.className='close-note'; m.textContent='Nothing checked off on the Blueprint today. Some days are like that; showing up counts.'; s1.appendChild(m); }
+  done.forEach(({w})=>{ const r=document.createElement('div'); r.className='close-row met';
+    const mk=document.createElement('span'); mk.className='close-mark'; mk.textContent='✓';
+    const tx=document.createElement('span'); tx.className='txt'; tx.textContent=w.text; r.append(mk,tx); s1.appendChild(r); });
+  el.appendChild(s1);
 
-  // The shelves — der Hain's gift: every project a small lamp, visibly held.
-  const projs=db.journal.projects.filter(p=>!p.archived);
-  const counts=projs.map(p=>({p,n:scratchLineCount(p)}));
-  const totalLines=counts.reduce((a,c)=>a+c.n,0); const shelves=counts.filter(c=>c.n>0).length;
-  const sec3=closeSec('The shelves', totalLines?(totalLines+' line'+(totalLines===1?'':'s')+' held on '+shelves+' shel'+(shelves===1?'f':'ves')):'');
-  if(!projs.length){ const m=document.createElement('div'); m.className='muted'; m.style.padding='4px 2px';
-    m.textContent='No projects yet — the bench is bare, and that is fine.'; sec3.appendChild(m); }
-  else{ const g=document.createElement('div'); g.className='grove';
-    counts.forEach(c=>{ const chip=document.createElement('span'); chip.className='grove-chip';
-      const lamp=document.createElement('span'); lamp.className='grove-lamp';
-      const nm=document.createElement('span'); nm.textContent=c.p.name;
-      chip.append(lamp,nm);
-      if(c.n){ const ct=document.createElement('span'); ct.className='cnt'; ct.textContent=c.n; chip.appendChild(ct); }
-      g.appendChild(chip); });
-    sec3.appendChild(g);
-    if(!totalLines){ const m=document.createElement('div'); m.className='muted'; m.style.padding='8px 2px 0';
-      m.textContent='Clean bench — nothing waiting on the shelves.'; sec3.appendChild(m); } }
-  el.appendChild(sec3);
+  // Entrusted
+  const s2=closeSec('Still open', '');
+  if(open.length){ const h=s2.querySelector('h4'); const b=document.createElement('button'); b.type='button'; b.className='ghost small close-act';
+    b.textContent='Send all '+open.length+' to '+shortDay(to)+' →'; b.onclick=closeCarryAll; h.appendChild(b); }
+  if(!open.length){ const m=document.createElement('div'); m.className='close-note'; m.textContent=items.length?'Nothing left open. Clean bench.':'Nothing on today’s Blueprint.'; s2.appendChild(m); }
+  else { const m=document.createElement('div'); m.className='close-note'; m.textContent='Check it off, or send it on to '+toName+'. Either way it stops riding home with you.'; s2.appendChild(m); }
+  open.forEach(({w,i})=>{ const r=document.createElement('div'); r.className='close-row';
+    const tx=document.createElement('span'); tx.className='txt'; tx.textContent=w.text;
+    const ck=makeCheck(false, tx, dn=>{ planSlot(getDay(today),i).done=dn; save(); setTimeout(renderClosing,700); });
+    r.append(ck.wrap,tx);
+    if(placedAt[w.id]!=null){ const t=document.createElement('span'); t.className='close-time'; t.textContent=fmtMin(placedAt[w.id]); r.appendChild(t); }
+    const c=document.createElement('button'); c.type='button'; c.className='ghost small close-carry'; c.textContent=shortDay(to).split(' ')[0]+' →';
+    c.title='Send it to '+shortDay(to); c.onclick=()=>{ moveItem(today,i,to,true); renderClosing(); };
+    r.appendChild(c); s2.appendChild(r); });
+  el.appendChild(s2);
 
-  // Tomorrow, at a glance — bounded before you leave.
-  const [ty,tmo,td]=today.split('-').map(Number); const tmS=iso(new Date(ty,tmo-1,td+1));
-  const tDay=db.timecard.days[tmS]; const tItems=((tDay&&tDay.win)||[]).filter(w=>w&&(w.text||'').trim());
-  const sec4=closeSec('Tomorrow, at a glance', dowName(tmS));
-  if(!tItems.length){ const m=document.createElement('div'); m.className='muted'; m.style.padding='4px 2px';
-    m.textContent='Unsketched — the Blueprint will hold it when you are ready.'; sec4.appendChild(m); }
-  tItems.forEach(w=>{ const r=document.createElement('div'); r.className='close-row'+(w.done?' met':'');
-    const mk=document.createElement('span'); mk.className='close-mark'; mk.textContent=w.done?'✓':'·';
-    const tx=document.createElement('span'); tx.className='txt'; tx.textContent=w.text; r.append(mk,tx); sec4.appendChild(r); });
-  el.appendChild(sec4);
+  // The next workday's three
+  const s3=closeSec('', '');
+  const h3=s3.querySelector('h4'); h3.innerHTML='';
+  const lab=document.createElement('span'); lab.textContent=toName+'’s three';
+  const nav=document.createElement('span'); nav.className='close-day';
+  const prev=document.createElement('button'); prev.type='button'; prev.className='ghost small'; prev.textContent='‹'; prev.title='A day earlier';
+  prev.disabled=dayPlus(to,-1)<=today; prev.onclick=()=>{ closeTarget=dayPlus(to,-1); renderClosing(); };
+  const dl=document.createElement('span'); dl.textContent=shortDay(to);
+  const next=document.createElement('button'); next.type='button'; next.className='ghost small'; next.textContent='›'; next.title='A day later';
+  next.onclick=()=>{ closeTarget=dayPlus(to,1); renderClosing(); };
+  nav.append(prev,dl,next); h3.append(lab,nav);
+  const tDay=db.timecard.days[to]; const tWin=(tDay&&tDay.win)||[];
+  const ph=['First thing','Then','One more, if it earns it'];
+  for(let k=0;k<3;k++){ const w=tWin[k]||{text:'',done:false};
+    const r=document.createElement('div'); r.className='close-three';
+    const n=document.createElement('span'); n.className='wbm-n'; n.textContent=k+1;
+    const inp=document.createElement('input'); inp.type='text'; inp.value=w.text||''; inp.placeholder=ph[k]; inp.setAttribute('aria-label',toName+' priority '+(k+1));
+    let tt=null; const commit=()=>{ clearTimeout(tt); const dd=getDay(to); const sl=planSlot(dd,k); if(sl.text===inp.value) return;
+      sl.text=inp.value; if(inp.value.trim()&&!sl.id) sl.id=uid(); save(); };
+    inp.addEventListener('input',()=>{ clearTimeout(tt); tt=setTimeout(commit,600); });
+    inp.addEventListener('change',commit);
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); commit(); const nx=r.nextElementSibling&&r.nextElementSibling.querySelector('input'); if(nx) nx.focus(); } });
+    r.append(n,inp); s3.appendChild(r); }
+  const more=tWin.slice(3).filter(w=>w&&(w.text||'').trim()).length;
+  const m3=document.createElement('div'); m3.className='close-note'; m3.style.paddingTop='8px';
+  m3.textContent=(more?more+' more already waiting there. ':'')+'They’ll be on the Blueprint when you open it.'; s3.appendChild(m3);
+  el.appendChild(s3);
 }
 
 /* ---- chrome: tabs, dark, modals ---- */
