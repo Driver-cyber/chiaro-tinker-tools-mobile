@@ -12,11 +12,12 @@ Mac). App Store Connect rejects some symbols in text fields, so keep it plain.
 | **Primary language** | English (U.S.) |
 | **Category** | Education (secondary: Games) |
 | **Price** | Free (no in-app purchases, no ads) |
-| **Version / build** | 1.0 (1) |
-| **Copyright** | © 2026 Chad Stewart |
+| **Version / build** | 1.0 (1), uploaded 2026-12-15 |
+| **App Store Connect app ID** | 6847812771 |
+| **Copyright** | 2026 Chad Stewart (Apple adds the ©) |
 | **Privacy policy URL** | https://driver-cyber.github.io/number-sprouts-app/#privacy |
 | **Support URL** | https://driver-cyber.github.io/number-sprouts-app/#support |
-| **Age rating** | 4+ ("None" / "No" to every question) |
+| **Age rating** | "Infrequent/Mild" cartoon or fantasy violence (the beast battles); "None" / "No" to everything else. Apple computes the age from these answers. |
 | **App Privacy** | Data Not Collected |
 | **Export compliance** | Declared in the build (`ITSAppUsesNonExemptEncryption = NO`) |
 | **Sign-in required** | No |
