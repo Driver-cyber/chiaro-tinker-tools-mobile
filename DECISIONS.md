@@ -762,6 +762,45 @@
     * *Verified:* the new fit suite passed 7/7, and the full mobile suite
       still passed.
 
+* **[2026-10-30] Number Sprouts M1 — math flash cards for Chad's kids
+  (Chad; brief from Cowork, `ios/NumberSprouts/BRIEF.md`).** A second native
+  app in this repo, on branch `kids-math-v1`: ages 6–8, offline, ad-free,
+  family install only (no App Store yet). Bundle
+  `com.chiarotinkertools.numbersprouts`.
+    * *Name and sound (Chad):* Number Sprouts; haptics only by default.
+    * *Structure (Chad, revising the brief):* the home screen picks a concept
+      at the top, then a mode named by its skill (Even or Odd: Pair the dots,
+      Numbers to 20, Last digit), each with its own stars, instead of a
+      Sprout/Grow/Stretch picker, so a kid who has a skill down isn't bored by
+      random easy cards. The levels stay under the hood.
+    * *M1:* profiles (Who's playing?, add and edit), Even or Odd end to end
+      (drag or tap a basket, glow and star burst, shake, Trick card with dots
+      pairing or the last digit lit, one retry, 1–3 stars), read-aloud,
+      Reduce Motion. Primes' bones, copied then simplified; Primes untouched.
+    * *Verified:* 9 unit tests (engine ranges and fairness across 900 seeded
+      rounds, every number's parity and trick wording, round rules, per-kid
+      progress) and a UI test that plays the whole flow from a fresh install,
+      recorded for Chad. The first compile was green.
+    * *Icon:* drawn in code (`tools/make-icon.swift`), a blue "2" with a green
+      sprout floating just above it (Chad preferred it floating).
+    * *M2 + Draw (Chad):* modes approved as proposed; **no auto nudge** (kids
+      pick their own mode). One shared `Card` (baskets / tap a side / four
+      choices) and a mode registry replace M1's Even-or-Odd-only round. Chad
+      asked for math meeting art; Mac pushed back on an open coordinate plane
+      (no goal, and (x, y) is ~5th grade) and proposed **Draw**, where every
+      activity ends in a finished picture: Color by Number, Dot to Dot in
+      Steps (1st-grade "3 right, 2 up") and Pairs (the stretch), plus Explore.
+      Chad approved. Pictures are original shapes on a 10 × 10 grid.
+    * *After Chad played it (2026-10-31):* easier on-ramps: "+1 and +2", "×0 ×1",
+      and the ×2, ×3, ×4 tables as their own modes (replacing "×2 ×5 ×10" and
+      "×3 ×4"; "×5 ×10" stays). **All speech removed** from Number Sprouts:
+      `AVSpeechSynthesizer` interrupts other audio by default, and it paused
+      Chad's music when a picture was finished. The reading app keeps speech
+      as an option, ducking rather than pausing. Theme music: v2.
+    * *Scars:* a long tuple-array `for … where` timed out Swift's type checker
+      (split it into typed steps); `@State` on a view rebuilt per screen loses
+      the user's place (home now derives its concept from the last mode).
+
 ## 💡 The Parking Lot (Future Ideas — deliberately open)
 * **M1 candidates (waiting on dogfood evidence):** thumb-reach for the main
   tabs · tap-target sizing on the day grid · Blueprint board on a narrow
