@@ -820,6 +820,13 @@
       sun/son. "Hear and find" must never offer a word that sounds like the
       target.
 
+* **[2026-12-14] The Sprouts apps move to `main`; native only (Chad).**
+  Number Sprouts (`kids-math-v1`) and Lingo Sprouts (`lingo-sprouts-v1`) each
+  lived only on their own branch, so either looked missing whenever the other
+  was checked out. Both are now merged into `main`, indexed in
+  `ios/README.md`. Going forward they are Xcode / native iPhone only, with no
+  web version kept in parallel.
+
 ## 💡 The Parking Lot (Future Ideas — deliberately open)
 * **M1 candidates (waiting on dogfood evidence):** thumb-reach for the main
   tabs · tap-target sizing on the day grid · Blueprint board on a narrow

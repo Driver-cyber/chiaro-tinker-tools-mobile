@@ -13,6 +13,11 @@ sync (Cloudflare Worker + KV, configured at runtime by a one-paste sync code).
 > **No secrets live in this repo.** Sync credentials are entered at runtime
 > and stored per-device only; they are stripped from every export and backup.
 
+## Native iPhone apps
+
+Number Sprouts, Lingo Sprouts and Primes are native SwiftUI apps under `ios/`.
+Start at **[`ios/README.md`](ios/README.md)**, the index for all of them.
+
 ## Repo layout
 
 ```
@@ -23,6 +28,7 @@ src/icons/                       mask-glyph icon set (regular, maskable, apple-t
 CLAUDE.md                        project constitution (read first)
 DECISIONS.md                     decision log (post-fork; pre-fork history in the sibling repo)
 chiaro-tinker-tools-mobile-tracker.html   build tracker
+ios/README.md                    index of the native iPhone apps (Number Sprouts, Lingo Sprouts, Primes)
 ```
 
 ## Deploy
