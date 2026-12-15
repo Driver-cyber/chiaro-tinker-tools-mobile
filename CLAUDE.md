@@ -3,6 +3,10 @@
 *Project constitution. Read this first, every session. Then read `DECISIONS.md`
 and `chiaro-tinker-tools-mobile-tracker.html` for current state and priorities.*
 
+> **Native iPhone apps** (Number Sprouts, Lingo Sprouts, Primes) live under
+> `ios/`, all on `main`. Start at `ios/README.md`. The Sprouts apps are kids'
+> games, native only, and outside the CTT constitution below.
+
 ---
 
 ## 🪞 The Repo Split (what this repo is)
