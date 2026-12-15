@@ -25,6 +25,7 @@ struct RootView: View {
             switch model.screen {
             case .who: WhoView().transition(.opacity)
             case .home: HomeView().transition(.move(edge: .trailing).combined(with: .opacity))
+            case .paint: PaintView().transition(.move(edge: .trailing).combined(with: .opacity))
             case .games: GamesView().transition(.move(edge: .trailing).combined(with: .opacity))
             case .makeTrue: MakeTrueView().transition(.move(edge: .trailing).combined(with: .opacity))
             case .quest: QuestView().transition(.move(edge: .trailing).combined(with: .opacity))

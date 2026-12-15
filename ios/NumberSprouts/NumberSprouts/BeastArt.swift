@@ -50,6 +50,7 @@ struct BeastArt: View {
             ctx.scaleBy(x: s, y: s)
             BeastPainter(look: look, silhouette: silhouette).paint(&ctx)
         }
+        .opacity(silhouette ? 0.28 : 1)
         .aspectRatio(1, contentMode: .fit)
         .accessibilityHidden(true)
     }
@@ -62,10 +63,12 @@ private struct BeastPainter {
     static let ink = Color(rgb: 0x2A2335)
     static let line: CGFloat = 2.4
 
-    var skin: Color { silhouette ? Color(rgb: 0x3A3550) : Color(rgb: look.skin) }
-    var belly: Color { silhouette ? Color(rgb: 0x3A3550) : Color(rgb: look.belly) }
-    var accent: Color { silhouette ? Color(rgb: 0x3A3550) : Color(rgb: look.accent) }
-    var glow: Color { silhouette ? Color(rgb: 0x3A3550) : Color(rgb: 0xFFE27A) }
+    /// Shadow for beasts not found yet: grey that shows on light and dark.
+    static let shade = Color.primary          // drawn solid, then the whole beast is faded
+    var skin: Color { silhouette ? Self.shade : Color(rgb: look.skin) }
+    var belly: Color { silhouette ? Self.shade : Color(rgb: look.belly) }
+    var accent: Color { silhouette ? Self.shade : Color(rgb: look.accent) }
+    var glow: Color { silhouette ? Self.shade : Color(rgb: 0xFFE27A) }
 
     // MARK: Body plan
 
@@ -113,7 +116,7 @@ private struct BeastPainter {
     func paint(_ ctx: inout GraphicsContext) {
         let p = plan
         // Shadow on the ground, unscaled so every beast stands on the same spot.
-        ctx.fill(Path(ellipseIn: CGRect(x: 30, y: 89, width: 40, height: 7)), with: .color(.black.opacity(silhouette ? 0.08 : 0.14)))
+        if !silhouette { ctx.fill(Path(ellipseIn: CGRect(x: 30, y: 89, width: 40, height: 7)), with: .color(.black.opacity(0.14))) }
 
         ctx.translateBy(x: 50, y: 93)
         ctx.scaleBy(x: look.size, y: look.size)
@@ -141,12 +144,14 @@ private struct BeastPainter {
 
     /// Fill with a colour, then the ink outline.
     private func blob(_ ctx: inout GraphicsContext, _ path: Path, _ color: Color) {
+        if silhouette { ctx.fill(path, with: .color(Self.shade)); return }
         ctx.fill(path, with: .color(color))
         ctx.stroke(path, with: .color(Self.ink), style: StrokeStyle(lineWidth: Self.line, lineCap: .round, lineJoin: .round))
     }
 
     /// A thick outlined stroke: a tube, for curly tails and antennae.
     private func tube(_ ctx: inout GraphicsContext, _ path: Path, _ color: Color, width: CGFloat) {
+        if silhouette { ctx.stroke(path, with: .color(Self.shade), style: StrokeStyle(lineWidth: width + Self.line * 2, lineCap: .round)); return }
         ctx.stroke(path, with: .color(Self.ink), style: StrokeStyle(lineWidth: width + Self.line * 2, lineCap: .round, lineJoin: .round))
         ctx.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
     }
@@ -229,8 +234,8 @@ private struct BeastPainter {
                 ctx.fill(Path(ellipseIn: CGRect(x: ex + w * 0.08, y: ey + h * 0.12, width: w * 0.2, height: w * 0.2)), with: .color(.white.opacity(0.85)))
                 if look.eyes == .fierce {
                     var brow = Path()
-                    brow.move(to: CGPoint(x: ex - side * w * 0.9, y: ey - h * 0.85))
-                    brow.addLine(to: CGPoint(x: ex + side * w * 0.55, y: ey - h * 0.5))
+                    brow.move(to: CGPoint(x: ex + side * w * 0.9, y: ey - h * 0.95))
+                    brow.addLine(to: CGPoint(x: ex - side * w * 0.6, y: ey - h * 0.55))
                     ctx.stroke(brow, with: .color(Self.ink), style: StrokeStyle(lineWidth: 2.8, lineCap: .round))
                 }
             }

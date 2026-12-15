@@ -1,11 +1,10 @@
 //  QuestMath.swift — the Math Quest's story, creatures and problems.
 //
-//  An original quest, "The Wishing Star": a sleepy dragon flew off with Sprout
-//  Hollow's star, and the kid and a buddy creature travel six stops to bring
-//  it home. Each stop is a battle. Regular battles keep to sums and
-//  differences up to 100 with one small or round number (40 + 7, 56 + 3);
-//  the two boss battles save the two-digit work (23 + 14, 4 × 20, 38 + 45)
-//  for the boss's own attacks.
+//  The problems for every battle, by tier: within 10, within 20, to 100 with
+//  one small or round number (40 + 7, 56 + 3), times tables (×2, ×5, ×10 and
+//  a few ×3 and ×4), and the two boss tiers that save the two-digit work
+//  (23 + 14, 4 × 20, 38 + 45) for a boss's own attacks. The quest itself is
+//  in Quest.swift.
 
 import Foundation
 
@@ -17,7 +16,7 @@ struct QuestProblem: Equatable {
 }
 
 enum QuestTier: CaseIterable {
-    case within10, within20, to100, bossA, bossB
+    case within10, within20, to100, times, bossA, bossB
 }
 
 enum QuestMath {
@@ -46,6 +45,9 @@ enum QuestMath {
             case 2: let a = r(1...8); return add(a * 10, r(1...(9 - a)) * 10, using: &rng)  // 30 + 50
             default: let a = r(2...9) * 10 + r(3...9); return sub(a, r(1...(a % 10)), using: &rng)  // 48 − 3
             }
+        case .times:
+            let n = [2, 2, 5, 5, 10, 10, 3, 4][r(0...7)]
+            return table(n, r(1...10), using: &rng)
         case .bossA:
             switch r(0...2) {
             case 0:                                                                   // 23 + 14, no carrying
@@ -108,6 +110,15 @@ enum QuestMath {
                             trick: "\(n) × \(tens / 10) = \(n * tens / 10), so \(n) × \(tens) = \(p).")
     }
 
+    private static func table<G: RandomNumberGenerator>(_ n: Int, _ k: Int, using rng: inout G) -> QuestProblem {
+        let p = n * k
+        let trick: String
+        if n == 10 { trick = "\(k) tens make \(p)." }
+        else if k <= 5 { trick = "Count by \(n)s: " + (1...k).map { String(n * $0) }.joined(separator: ", ") + "." }
+        else { trick = "\(n) × 5 = \(n * 5), then \(k - 5) more \(n)s: \(n * 5) + \(n * (k - 5)) = \(p)." }
+        return QuestProblem(text: "\(n) × \(k)", answer: p, options: options(p, near: [n, 1, 2], using: &rng), trick: trick)
+    }
+
     /// The answer and three near misses: one off, two off, ten off.
     static func options<G: RandomNumberGenerator>(_ answer: Int, near: [Int] = [1, 2, 10], using rng: inout G) -> [Int] {
         var pool = near.flatMap { [answer + $0, answer - $0] }.filter { $0 >= 0 && $0 != answer }
@@ -120,159 +131,3 @@ enum QuestMath {
     }
 }
 
-// MARK: - the quest
-
-struct Buddy: Identifiable, Equatable {
-    let id: String
-    let name: String
-    let emoji: String
-    let kind: String           // "fire fox"
-    let moves: [String]
-    let blast: String          // what flies across when it attacks
-}
-
-struct Foe: Equatable {
-    let name: String
-    let emoji: String
-    let moves: [String]
-    let blast: String
-    let hp: Int
-    let boss: Bool
-}
-
-struct QuestStop: Identifiable, Equatable {
-    let id: Int
-    let place: String
-    let scenery: String
-    let story: [String]        // "{buddy}" becomes the buddy's name
-    let foe: Foe
-    let tier: QuestTier        // the buddy's attacks, and a regular foe's
-    let bossTier: QuestTier?   // a boss's own attacks
-    let win: String
-}
-
-enum Quest {
-    static let buddies: [Buddy] = [
-        Buddy(id: "cinder", name: "Cinder", emoji: "🦊", kind: "fire fox", moves: ["Spark Pounce", "Flame Twirl"], blast: "🔥"),
-        Buddy(id: "puddles", name: "Puddles", emoji: "🐢", kind: "water turtle", moves: ["Bubble Pop", "Wave Roll"], blast: "💧"),
-        Buddy(id: "sprig", name: "Sprig", emoji: "🦎", kind: "leaf lizard", moves: ["Leaf Swirl", "Thorn Dash"], blast: "🍃"),
-    ]
-    static func buddy(_ id: String?) -> Buddy? { buddies.first { $0.id == id } }
-
-    static let stops: [QuestStop] = [
-        QuestStop(id: 0, place: "Sunny Meadow", scenery: "🌼 ☀️ 🌿",
-                  story: ["Oh no! The Wishing Star of Sprout Hollow is gone. A sleepy dragon flew off with it!",
-                          "You and {buddy} set off to bring it home. The path starts in Sunny Meadow."],
-                  foe: Foe(name: "Bog Hopper", emoji: "🐸", moves: ["Mud Splash", "Big Hop"], blast: "💦", hp: 3, boss: false),
-                  tier: .within10, bossTier: nil, win: "Bog Hopper hops away, giggling. Onward!"),
-        QuestStop(id: 1, place: "Whisper Woods", scenery: "🌲 🍄 🌲",
-                  story: ["The trees whisper as you walk. Something is watching from a branch…"],
-                  foe: Foe(name: "Hootle", emoji: "🦉", moves: ["Wing Flap", "Twig Toss"], blast: "🍂", hp: 3, boss: false),
-                  tier: .within20, bossTier: nil, win: "Hootle hoots and points a wing toward the bridge."),
-        QuestStop(id: 2, place: "Rumble Bridge", scenery: "🪨 🌉 🪨",
-                  story: ["A big bear blocks the bridge.",
-                          "\"Nobody crosses Rumble Bridge without a BOSS BATTLE!\" says Grumble."],
-                  foe: Foe(name: "Grumble", emoji: "🐻", moves: ["Bear Hug", "Big Stomp"], blast: "💥", hp: 4, boss: true),
-                  tier: .to100, bossTier: .bossA, win: "Grumble steps aside and shares a honey snack. Yum!"),
-        QuestStop(id: 3, place: "Crystal Cave", scenery: "💎 🕯️ 💎",
-                  story: ["The cave sparkles in the dark. {buddy} hears a squeak above you…"],
-                  foe: Foe(name: "Echo Bat", emoji: "🦇", moves: ["Squeak Wave", "Swoop"], blast: "🌀", hp: 3, boss: false),
-                  tier: .to100, bossTier: nil, win: "Echo Bat flutters off for a nap. The way out glows ahead."),
-        QuestStop(id: 4, place: "Windy Peak", scenery: "🏔️ 💨 🏔️",
-                  story: ["The wind blows hard on the mountain. A goat jumps onto the path!"],
-                  foe: Foe(name: "Rocky", emoji: "🐐", moves: ["Head Bonk", "Rock Roll"], blast: "🪨", hp: 3, boss: false),
-                  tier: .to100, bossTier: nil, win: "From the top you can see smoke. The dragon's den is close!"),
-        QuestStop(id: 5, place: "Dragon's Den", scenery: "🌋 ⭐ 🌋",
-                  story: ["Smokewing the dragon is curled around the Wishing Star.",
-                          "\"It's so SHINY,\" says Smokewing. \"Beat me in a BOSS BATTLE and it's yours!\""],
-                  foe: Foe(name: "Smokewing", emoji: "🐉", moves: ["Fire Puff", "Tail Swish", "Smoke Ring"], blast: "🔥", hp: 5, boss: true),
-                  tier: .to100, bossTier: .bossB, win: "Smokewing gives back the Wishing Star and says sorry. Sprout Hollow cheers!"),
-    ]
-}
-
-/// What a kid has done in the quest, kept on their profile.
-struct QuestSave: Codable, Equatable {
-    var buddy: String?
-    var cleared = 0            // stops won, in order
-}
-
-// MARK: - one battle
-
-/// Turns go foe, buddy, foe, buddy. On the foe's turn a right answer dodges and
-/// a miss costs a heart; on the buddy's turn a right answer lands the move.
-/// Out of hearts is never game over: the buddy rests and the battle starts again.
-final class Battle: ObservableObject {
-    enum Turn { case dodge, attack }
-    enum Phase: Equatable { case intro, asking, result(right: Bool), won, lost }
-
-    static let hearts = 4
-
-    let stop: QuestStop
-    let buddy: Buddy
-    @Published private(set) var phase: Phase = .intro
-    @Published private(set) var turn: Turn = .dodge
-    @Published private(set) var foeHP: Int
-    @Published private(set) var buddyHP = Battle.hearts
-    @Published private(set) var problem: QuestProblem
-    @Published private(set) var move = ""
-    private var turns = 0
-    private let deal: (QuestTier) -> QuestProblem
-
-    init(stop: QuestStop, buddy: Buddy, deal: @escaping (QuestTier) -> QuestProblem = { t in
-        var g = SystemRandomNumberGenerator(); return QuestMath.make(t, using: &g) }) {
-        self.stop = stop; self.buddy = buddy; self.deal = deal
-        foeHP = stop.foe.hp
-        problem = deal(stop.tier)
-    }
-
-    var message: String {
-        let foe = stop.foe.name
-        switch phase {
-        case .intro: return stop.foe.boss ? "BOSS BATTLE! \(foe) wants to fight!" : "A wild \(foe) appears!"
-        case .asking: return turn == .dodge ? "\(foe) used \(move)! Solve it to dodge!" : "Your turn! Solve it and \(buddy.name) uses \(move)!"
-        case .result(let right):
-            switch (turn, right) {
-            case (.dodge, true): return "Dodged! \(buddy.name) jumped out of the way!"
-            case (.dodge, false): return "Oof! \(move) hit \(buddy.name). It was \(problem.answer)."
-            case (.attack, true): return foeHP == 0 ? "\(move) hits! \(foe) is all tuckered out!" : "\(move) hits \(foe)!"
-            case (.attack, false): return "\(move) missed! It was \(problem.answer)."
-            }
-        case .won: return "You beat \(foe)! " + stop.win
-        case .lost: return "\(buddy.name) is worn out. Have a rest, then try again!"
-        }
-    }
-
-    func begin() { guard phase == .intro else { return }; ask() }
-
-    private func ask() {
-        let bossTurn = turn == .dodge && stop.foe.boss
-        problem = deal(bossTurn ? (stop.bossTier ?? stop.tier) : stop.tier)
-        let moves = turn == .dodge ? stop.foe.moves : buddy.moves
-        move = moves[turns / 2 % moves.count]
-        phase = .asking
-    }
-
-    @discardableResult
-    func answer(_ value: Int) -> Bool {
-        guard phase == .asking else { return false }
-        let right = value == problem.answer
-        if turn == .dodge && !right { buddyHP -= 1 }
-        if turn == .attack && right { foeHP -= 1 }
-        phase = .result(right: right)
-        return right
-    }
-
-    func next() {
-        guard case .result = phase else { return }
-        if foeHP <= 0 { phase = .won; return }
-        if buddyHP <= 0 { phase = .lost; return }
-        turns += 1
-        turn = turn == .dodge ? .attack : .dodge
-        ask()
-    }
-
-    func restart() {
-        foeHP = stop.foe.hp; buddyHP = Battle.hearts; turns = 0; turn = .dodge
-        phase = .intro
-    }
-}

@@ -40,8 +40,8 @@ struct Profile: Codable, Identifiable, Equatable {
 }
 
 final class AppModel: ObservableObject {
-    /// Home leads with Paint by Number; Dot to Dot and the card games are one level down.
-    enum Screen: Equatable { case who, home, games, dots, quest, makeTrue, play(String, picture: String? = nil) }
+    /// Home is a menu: Math Quest first, then Paint by Number, Make It True, Dot to Dot and the card games, each one level down.
+    enum Screen: Equatable { case who, home, paint, games, dots, quest, makeTrue, play(String, picture: String? = nil) }
 
     @Published private(set) var profiles: [Profile] = []
     @Published var currentID: UUID?
@@ -55,7 +55,25 @@ final class AppModel: ObservableObject {
     init(store: UserDefaults = .standard) {
         self.store = store
         load()
+        #if DEBUG
+        demo()
+        #endif
     }
+
+    #if DEBUG
+    /// Screenshots on the simulator: NS_SHOT=home|paint|quest starts on that
+    /// screen as a demo player partway through the quest. Debug builds only.
+    private func demo() {
+        guard let shot = ProcessInfo.processInfo.environment["NS_SHOT"] else { return }
+        var p = Profile(name: "Sam", icon: "🦊")
+        p.quest = QuestSave(buddy: "cinder", cleared: 7)
+        for id in ["cinder", "boghop", "hootle", "grumble", "echo", "rocky", "smokewing", "snowpip", "pebbit", "zappip"] { p.quest.add(id) }
+        p.quest.team["cinder"] = 10
+        p.quest.seen.formUnion(["flarefox", "fluffin", "bubbloo"])
+        profiles = [p]; currentID = p.id
+        screen = shot == "paint" ? .paint : shot == "quest" ? .quest : .home
+    }
+    #endif
 
     var current: Profile? { profiles.first { $0.id == currentID } }
 

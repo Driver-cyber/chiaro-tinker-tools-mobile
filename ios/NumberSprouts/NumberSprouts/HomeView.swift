@@ -1,20 +1,17 @@
-//  HomeView.swift — Paint by Number first, everything else one tap down.
+//  HomeView.swift — a menu of games, Math Quest first.
 //
-//  Home is the pictures to paint, with a To 10 / To 20 switch, then two tiles
-//  (Dot to Dot, Draw your own) and one for the card games. Number games keeps
-//  the old concept bar and skill tiles; Dot to Dot lists its two ways to play.
-//  Back from any game returns to the screen it was started from.
+//  Home is Math Quest as a big tile with the kid's buddy on it, then Paint by
+//  Number and Make It True, then Dot to Dot, Draw your own and Number games.
+//  Paint by Number has its own screen with the pictures and the To 10 / To 20
+//  switch. Back from any game returns to the screen it was started from.
 
 import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
-    @AppStorage("ns.paintTo") private var paintTo = 10
 
     var body: some View {
         let p = model.current
-        let modeID = paintTo == 20 ? "dr.color20" : "dr.color10"
-        let done = p?.pictures ?? []
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Text("Hi, \(p?.name ?? "friend")!")
@@ -26,24 +23,11 @@ struct HomeView: View {
                 PlayerBadge()
             }
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    HStack {
-                        Text("Paint by Number").font(Theme.round(24)).foregroundStyle(Theme.text)
-                        Spacer()
-                        LevelSwitch(value: $paintTo)
-                    }
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
-                        ForEach(Pictures.color) { pic in
-                            PictureCard(kind: .color(max: paintTo), id: pic.id, name: pic.name, finished: done.contains("\(modeID)/\(pic.id)")) {
-                                model.play(modeID, picture: pic.id)
-                            }
-                        }
-                    }
-                    WideTile(title: "Math Quest", detail: "Battle creatures with math and bring home the Wishing Star", symbol: "shield.lefthalf.filled") {
-                        model.screen = .quest; Haptics.tick()
-                    }
-                    WideTile(title: "Make It True", detail: "Move numbers and signs until the math is true", symbol: "equal.square.fill") {
-                        model.screen = .makeTrue; Haptics.tick()
+                VStack(alignment: .leading, spacing: 14) {
+                    QuestTile(save: p?.quest ?? QuestSave()) { model.screen = .quest; Haptics.tick() }
+                    HStack(spacing: 14) {
+                        SquareTile(title: "Paint by Number", art: "🎨") { model.screen = .paint; Haptics.tick() }
+                        SquareTile(title: "Make It True", art: "3+2=5") { model.screen = .makeTrue; Haptics.tick() }
                     }
                     HStack(spacing: 14) {
                         SquareTile(title: "Dot to Dot", art: "→↑") { model.screen = .dots; Haptics.tick() }
@@ -58,6 +42,81 @@ struct HomeView: View {
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)
+    }
+}
+
+/// Math Quest, big: the buddy (or the three to pick from) on the chapter's colours.
+private struct QuestTile: View {
+    let save: QuestSave
+    let action: () -> Void
+
+    var body: some View {
+        let ch = Quest.chapters[min(save.cleared / Quest.stopsPerChapter, Quest.chapters.count - 1)]
+        Button(action: action) {
+            HStack(alignment: .bottom, spacing: 8) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("MATH QUEST").font(Theme.round(14, .bold)).foregroundStyle(.white.opacity(0.85))
+                    Text(ch.title).font(Theme.round(26)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
+                    Text(subtitle).font(Theme.round(15, .semibold)).foregroundStyle(.white.opacity(0.92))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Label("Play", systemImage: "play.fill").font(Theme.round(17)).foregroundStyle(ch.region.accent)
+                        .padding(.horizontal, 16).padding(.vertical, 8).background(.white, in: Capsule())
+                        .padding(.top, 4)
+                }
+                Spacer(minLength: 0)
+                if let b = save.buddyForm {
+                    BeastArt(look: b.look).frame(width: 130, height: 130)
+                } else {
+                    ZStack {
+                        ForEach(Array(Beasts.starters.compactMap(Beasts.species).enumerated()), id: \.element.id) { i, s in
+                            BeastArt(look: s.look).frame(width: 84, height: 84).offset(x: CGFloat(i - 1) * 34, y: i == 1 ? -26 : 0)
+                        }
+                    }
+                    .frame(width: 140, height: 130)
+                }
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(ArenaBackdrop(region: ch.region).opacity(0.35))
+            .background(LinearGradient(colors: [ch.region.accent, ch.region.accent.opacity(0.75)], startPoint: .topLeading, endPoint: .bottomTrailing))
+            .clipShape(RoundedRectangle(cornerRadius: 28))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Math Quest. \(ch.title). \(subtitle)")
+    }
+
+    private var subtitle: String {
+        guard let line = save.buddy else { return "Pick a buddy, battle beasts with math, and catch them all!" }
+        let caught = Beasts.all.filter { save.owns($0.line) && save.form($0.line).stage >= $0.stage }.count
+        return "\(save.form(line).name) · Lv \(save.level(line)) · \(caught) beasts caught"
+    }
+}
+
+/// The pictures to paint, with the To 10 / To 20 switch.
+struct PaintView: View {
+    @EnvironmentObject private var model: AppModel
+    @AppStorage("ns.paintTo") private var paintTo = 10
+
+    var body: some View {
+        let modeID = paintTo == 20 ? "dr.color20" : "dr.color10"
+        let done = model.current?.pictures ?? []
+        SubScreen(title: "Paint by Number") {
+            HStack {
+                Text("Answers up to").font(Theme.round(18, .bold)).foregroundStyle(Theme.muted)
+                Spacer()
+                LevelSwitch(value: $paintTo)
+            }
+            ScrollView {
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
+                    ForEach(Pictures.color) { pic in
+                        PictureCard(kind: .color(max: paintTo), id: pic.id, name: pic.name, finished: done.contains("\(modeID)/\(pic.id)")) {
+                            model.play(modeID, picture: pic.id)
+                        }
+                    }
+                }
+                .padding(.bottom, 20)
+            }
+        }
     }
 }
 
