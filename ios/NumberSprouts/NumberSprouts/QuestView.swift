@@ -429,6 +429,9 @@ struct BattleView: View {
         .onChange(of: battle.phase) { p in
             if p == .won || p == .caught { bursts += 1; Haptics.right() }
         }
+        #if DEBUG
+        .onAppear { if ProcessInfo.processInfo.environment["NS_BEGIN"] != nil { battle.begin(); battle.answer(battle.problem.answer); battle.next() } }
+        #endif
     }
 
     @ViewBuilder private var controls: some View {

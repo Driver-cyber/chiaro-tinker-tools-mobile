@@ -5,7 +5,7 @@ it; every miss shows the trick that cracks it. Built from `BRIEF.md` (Cowork's
 brief, approved by Chad), with Primes as its bones.
 
 * **Bundle ID:** `com.chiarotinkertools.numbersprouts` · iPhone, portrait · iOS 17+
-* **Family install only for now** (Xcode or TestFlight internal). No App Store.
+* **On the App Store** (1.0 submitted 2026-12-15). Listing text and screenshots: `AppStore/`. Privacy and support page: https://driver-cyber.github.io/number-sprouts-app/
 * **Nothing leaves the phone:** profiles and stars live in UserDefaults. No
   network, no ads, no analytics, no links out. **Silent:** haptics only, with no
   read-aloud and no sounds (Chad, after playing: speech paused his music).

@@ -71,7 +71,7 @@ final class AppModel: ObservableObject {
         p.quest.team["cinder"] = 10
         p.quest.seen.formUnion(["flarefox", "fluffin", "bubbloo"])
         profiles = [p]; currentID = p.id
-        screen = shot == "paint" ? .paint : shot == "quest" ? .quest : .home
+        screen = shot == "paint" ? .paint : shot == "quest" ? .quest : shot == "maketrue" ? .makeTrue : .home
     }
     #endif
 
