@@ -827,6 +827,18 @@
   `ios/README.md`. Going forward they are Xcode / native iPhone only, with no
   web version kept in parallel.
 
+* **[2026-12-14] Number Sprouts: Math Quest grows up (Chad, after the kids
+  played).** Too short, and they wanted their own beasts to collect. Three
+  chapters, 40 original beasts drawn from parts in one house style, catching,
+  levels and changes of form, a Beast Book, element matchups. Home becomes a
+  menu with Math Quest first and Paint by Number behind its own tile.
+    * *Publishable on purpose:* the creature-collecting feel without copying.
+      The water buddy became a newt (a blue turtle starter was too close to a
+      famous one); a gold Star Jar, never a red-and-white ball; no trainers or
+      gyms.
+    * *Old saves carry over:* buddy and stops cleared become a team with the
+      experience of every win, plus the beasts already beaten.
+
 ## 💡 The Parking Lot (Future Ideas — deliberately open)
 * **M1 candidates (waiting on dogfood evidence):** thumb-reach for the main
   tabs · tap-target sizing on the day grid · Blueprint board on a narrow

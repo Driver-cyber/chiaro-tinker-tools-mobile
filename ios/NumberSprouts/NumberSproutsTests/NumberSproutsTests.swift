@@ -306,6 +306,7 @@ final class QuestTests: XCTestCase {
         let parts = p.text.split(separator: " ").map(String.init)
         return (Int(parts[0])!, parts[1], Int(parts[2])!)
     }
+    private var cinder: Species { Beasts.species("cinder")! }
 
     func testProblemsFitTheirTier() {
         var g = SeededGenerator(seed: 4)
@@ -326,6 +327,10 @@ final class QuestTests: XCTestCase {
                     // Regular battles: never two "messy" two-digit numbers together, never ×.
                     XCTAssertNotEqual(op, "×", p.text)
                     XCTAssertTrue(b < 10 || (a % 10 == 0 && b % 10 == 0), p.text)
+                case .times:
+                    XCTAssertEqual(op, "×", p.text)
+                    XCTAssertTrue([2, 3, 4, 5, 10].contains(a) && (1...10).contains(b), p.text)
+                    XCTAssertTrue(p.trick.hasSuffix("\(p.answer)."), "\(p.text): \(p.trick)")
                 case .bossA, .bossB:
                     XCTAssertTrue(op == "×" ? b % 10 == 0 : (a >= 10 && b >= 10), "boss problems are two-digit: \(p.text)")
                 }
@@ -342,11 +347,33 @@ final class QuestTests: XCTestCase {
         }
     }
 
+    func testEveryBeastAndStopFitsTogether() {
+        XCTAssertEqual(Set(Beasts.all.map(\.id)).count, Beasts.all.count, "ids are unique")
+        for line in Set(Beasts.all.map(\.line)) {
+            let stages = Beasts.line(line)
+            XCTAssertEqual(stages.map(\.stage), Array(1...stages.count), line)
+            XCTAssertEqual(stages[0].id, line, "a line is named for its first form")
+            XCTAssertGreaterThanOrEqual(Beasts.evolveLevels(line).count, stages.count - 1, line)
+            XCTAssertTrue(stages.allSatisfy { $0.moves.count >= 2 }, line)
+        }
+        XCTAssertEqual(Quest.stops.count, Quest.chapters.count * Quest.stopsPerChapter)
+        for (i, s) in Quest.stops.enumerated() {
+            XCTAssertEqual(s.id, i); XCTAssertNotNil(Beasts.species(s.foe), s.foe)
+            XCTAssertEqual(s.boss, s.bossTier != nil, s.place)
+        }
+        for c in Quest.chapters {
+            XCTAssertTrue(c.stops.last!.boss, "each chapter ends on a boss")
+            for id in c.wild { XCTAssertEqual(Beasts.species(id)?.stage, 1, "wild beasts are first forms: \(id)") }
+        }
+    }
+
     func testRightAnswersWinAndBossesAttackWithBossProblems() {
         var g = SeededGenerator(seed: 7)
         var asked: [QuestTier] = []
-        let boss = Quest.stops.first { $0.foe.boss }!
-        let b = Battle(stop: boss, buddy: Quest.buddies[0]) { t in asked.append(t); return QuestMath.make(t, using: &g) }
+        let boss = Quest.stops.first { $0.boss }!
+        let buddy = cinder                       // fire vs stone: no double hits
+        let b = Battle(stop: boss, buddy: buddy, level: 1) { t in asked.append(t); return QuestMath.make(t, using: &g) }
+        XCTAssertFalse(b.superStrong)
         b.begin()
         var guardCount = 0
         while b.phase != .won && guardCount < 50 {
@@ -355,20 +382,78 @@ final class QuestTests: XCTestCase {
             b.next(); guardCount += 1
         }
         XCTAssertEqual(b.phase, .won); XCTAssertEqual(b.buddyHP, Battle.hearts, "dodging every attack costs nothing")
-        XCTAssertEqual(guardCount, boss.foe.hp * 2, "one hit per buddy turn")
-        // asked[0] is the problem dealt at init; after that, turns alternate foe then buddy.
+        XCTAssertEqual(guardCount, boss.hp * 2, "one hit per buddy turn")
         let turns = Array(asked.dropFirst())
         for (i, t) in turns.enumerated() { XCTAssertEqual(t, i % 2 == 0 ? boss.bossTier : boss.tier) }
     }
 
+    func testSuperStrongHitsTwice() {
+        let leafFoe = Quest.stops.first { $0.species.element == .water }!     // Bog Hopper
+        let b = Battle(stop: leafFoe, buddy: Beasts.species("sprig")!, level: 1)
+        XCTAssertTrue(b.superStrong, "leaf beats water")
+        b.begin(); b.answer(b.problem.answer); b.next()          // dodge, then attack
+        b.answer(b.problem.answer)
+        XCTAssertEqual(b.lastDamage, 2); XCTAssertEqual(b.foeHP, leafFoe.hp - 2)
+        XCTAssertTrue(b.message.contains("super strong"))
+    }
+
     func testMissesNeverEndTheQuest() {
-        let b = Battle(stop: Quest.stops[0], buddy: Quest.buddies[1])
+        let b = Battle(stop: Quest.stops[0], buddy: cinder, level: 1)
         b.begin()
         var n = 0
         while b.phase != .lost && n < 50 { b.answer(b.problem.answer + 1); b.next(); n += 1 }
-        XCTAssertEqual(b.phase, .lost); XCTAssertEqual(b.foeHP, Quest.stops[0].foe.hp, "misses never hurt the foe")
+        XCTAssertEqual(b.phase, .lost); XCTAssertEqual(b.foeHP, Quest.stops[0].hp, "misses never hurt the foe")
         b.restart()
         XCTAssertEqual(b.phase, .intro); XCTAssertEqual(b.buddyHP, Battle.hearts)
+    }
+
+    private func beatWild(catchable: Bool) -> Battle {
+        let b = Battle(wild: Beasts.species("pebbit")!, chapter: Quest.chapters[0], catchable: catchable, buddy: cinder, level: 1)
+        b.begin()
+        while b.phase != .won { b.answer(b.problem.answer); b.next() }
+        return b
+    }
+
+    func testCatchingAWildBeast() {
+        let b = beatWild(catchable: true)
+        b.throwJar(); XCTAssertEqual(b.phase, .catching)
+        b.answer(b.problem.answer); XCTAssertEqual(b.phase, .caught)
+
+        let c = beatWild(catchable: true)
+        c.throwJar(); c.answer(c.problem.answer + 1); XCTAssertEqual(c.phase, .slipped, "the first miss gives one more jar")
+        c.throwJar(); c.answer(c.problem.answer + 1); XCTAssertEqual(c.phase, .fled)
+        c.throwJar(); XCTAssertEqual(c.phase, .fled, "no jars left")
+
+        let d = beatWild(catchable: false)
+        d.throwJar(); XCTAssertEqual(d.phase, .won, "a beast you already have can't be caught again")
+    }
+
+    func testBuddiesGrowAndChangeForm() {
+        var q = QuestSave(buddy: "cinder")
+        q.add("cinder")
+        XCTAssertEqual(q.level("cinder"), 1)
+        var g = q.grow(by: 6)!                      // level 4
+        XCTAssertEqual(g.from, g.to); XCTAssertTrue(g.leveledUp); XCTAssertEqual(g.level, 4)
+        g = q.grow(by: 2)!                          // level 5: Flarefox
+        XCTAssertEqual(g.from, "cinder"); XCTAssertEqual(g.to, "flarefox")
+        XCTAssertEqual(q.buddyForm?.id, "flarefox"); XCTAssertTrue(q.seen.contains("flarefox"))
+        g = q.grow(by: 14)!                         // level 12: Solarvix
+        XCTAssertEqual(g.to, "solarvix")
+        // A beast met in a later form joins at that form.
+        q.add("stormpuff")
+        XCTAssertEqual(q.form("fluffin").id, "stormpuff")
+    }
+
+    func testOldSavesBecomeATeam() throws {
+        let old = #"{"buddy":"cinder","cleared":3}"#.data(using: .utf8)!
+        let q = try JSONDecoder().decode(QuestSave.self, from: old)
+        XCTAssertEqual(q.buddy, "cinder"); XCTAssertEqual(q.cleared, 3)
+        XCTAssertEqual(q.xp("cinder"), 2 + 2 + 3, "the experience of every win so far")
+        XCTAssertTrue(q.owns("boghop") && q.owns("hootle") && q.owns("grumble"))
+        XCTAssertFalse(q.owns("echo"))
+        // A new save round-trips unchanged.
+        let again = try JSONDecoder().decode(QuestSave.self, from: JSONEncoder().encode(q))
+        XCTAssertEqual(again, q)
     }
 
     func testQuestProgressIsSavedPerPlayer() {
@@ -377,9 +462,11 @@ final class QuestTests: XCTestCase {
         let m = AppModel(store: d)
         m.save(Profile(name: "Sam", icon: "🦊")); m.save(Profile(name: "Ada", icon: "🐢"))
         m.choose(m.profiles[0])
-        m.saveQuest { $0.buddy = "cinder"; $0.cleared = 3 }
+        m.saveQuest { $0.buddy = "cinder"; $0.add("cinder"); $0.cleared = 3 }
         let again = AppModel(store: d)
-        XCTAssertEqual(again.profiles[0].quest, QuestSave(buddy: "cinder", cleared: 3))
+        XCTAssertEqual(again.profiles[0].quest.buddy, "cinder")
+        XCTAssertEqual(again.profiles[0].quest.cleared, 3)
+        XCTAssertTrue(again.profiles[0].quest.owns("cinder"))
         XCTAssertEqual(again.profiles[1].quest, QuestSave())
         d.removePersistentDomain(forName: name)
     }

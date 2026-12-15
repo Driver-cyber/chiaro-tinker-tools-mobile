@@ -43,6 +43,38 @@ the same; the beam tips as you go) and **Machine** (pick what should come out,
 turn the dials, pull the lever). Every Hard puzzle has a three-and-one way, so
 the Machine can always solve it.
 
+## Home
+
+A menu: **Math Quest** first, as a big tile with the kid's buddy on it, then
+Paint by Number (its own screen, with the To 10 / To 20 switch), Make It True,
+Dot to Dot, Draw your own and Number games.
+
+## Math Quest
+
+Three chapters of six stops (The Wishing Star, The Frozen Bell, The Storm
+Crown), two bosses each. Every beast is original, drawn from parts in one
+house style (`BeastArt.swift`; `swift tools/beast-sheet.swift` renders them
+all on the Mac): 40 beasts in eight elements. Each element is strong against
+one or two others, which doubles a hit.
+
+* **Buddy:** pick Cinder, Puddles or Sprig. Wins give experience (wild 1, stop
+  2, boss 3; two points a level). Buddies change form at Lv 5 and 12, other
+  beasts at Lv 7, with a "What's happening?" scene. Any caught beast can be the
+  buddy (Beast Book).
+* **Catching:** each chapter's tall grass has wild beasts. Beat one, then solve
+  one more to catch it in a Star Jar; two jars. A beast beaten at a stop joins
+  the team. The two buddies not picked turn up in Chapter 2 and 3 grass.
+* **Math by chapter:** within 10/20, then to 100, then times tables (×2 ×5 ×10,
+  some ×3 ×4); bosses attack with two-digit problems. A miss shows the trick;
+  a worn-out buddy rests and tries again, never game over.
+* **Old saves:** a buddy and a count of stops become a team with the
+  experience of every win, plus every beast already beaten.
+* **Publishable:** creature collecting, but nothing borrowed: no balls,
+  trainers or gyms; the jar is a gold Star Jar and the collection a Beast Book.
+* **Screenshots (Debug builds only):** launch with `NS_SHOT=home|paint|quest`
+  and `NS_STAGE=map|book|story|battle|wild|evolve|finale` (via
+  `SIMCTL_CHILD_*`) to start on a screen as a demo player.
+
 ## Layout
 
 | Path | What |
@@ -53,9 +85,12 @@ the Machine can always solve it.
 | `NumberSprouts/Pictures.swift`, `Draw.swift`, `DotToDot.swift` | Draw: the pictures, Color by Number, Dot to Dot and Explore |
 | `NumberSprouts/MakeTrue.swift` | Make It True: puzzles, every true way, why a try isn't true |
 | `NumberSprouts/MakeTrueView.swift`, `MakeTrueBoards.swift` | its screen, and the Tiles, Scale and Machine boards |
+| `NumberSprouts/Beasts.swift`, `BeastArt.swift` | every beast and element; the parts-based drawing |
+| `NumberSprouts/Quest.swift`, `QuestMath.swift` | chapters, stops, saves, one battle; the problems by tier |
+| `NumberSprouts/QuestView.swift`, `QuestPieces.swift` | map, story, battle, catching; Beast Book, backdrops, change of form |
 | `NumberSprouts/Profiles.swift` | kid profiles and per-profile progress (`AppModel`) |
 | `NumberSprouts/WhoView.swift` | "Who's playing?", add and edit a player |
-| `NumberSprouts/HomeView.swift` | concept bar, mode tiles, the player badge |
+| `NumberSprouts/HomeView.swift` | the home menu, Paint by Number, the card games' concept bar and tiles, the player badge |
 | `NumberSprouts/PlayView.swift` | the card loop: drag into a basket, glow, star burst, shake |
 | `NumberSprouts/TrickCard.swift` | the Trick card and its visuals, and the round summary |
 | `NumberSprouts/Theme.swift` | bright palette (Even blue, Odd orange), rounded type, big buttons |
